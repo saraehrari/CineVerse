@@ -85,9 +85,20 @@ return (
                   {item.release_date?.slice(0, 4) || "N/A"}
                 </p>
 
-                <Link to="MovieDeatils" className="w-full mt-4 py-2 rounded-lg bg-purple-600/15 text-purple-400 font-medium text-sm hover:bg-purple-600 hover:text-white transition-all duration-300">
+            <Link
+                to={`/movie/${item.id}`}
+                className="block w-full mt-4 py-2.5 text-center rounded-xl
+                bg-purple-600/15 text-purple-400 font-semibold text-sm
+                border border-purple-500/20
+                hover:bg-purple-600 hover:text-white
+                hover:border-purple-500
+                transition-all duration-300"
+                >
                   View Details
-                </Link>
+               <span className="ml-2">→</span>
+       </Link>
+
+ 
               </div>
             </div>
           ))}

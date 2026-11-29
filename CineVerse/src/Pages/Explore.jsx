@@ -96,11 +96,17 @@ return (
                 >
                   View Details
                <span className="ml-2">→</span>
-       </Link>
+        </Link>
 
  
               </div>
-            </div>
+
+            <div/>
+     
+
+</div>
+
+           
           ))}
 
         </div>

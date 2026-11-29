@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 /* STATES */
 export default function Explor(){
@@ -41,4 +42,59 @@ useEffect(() => {
   fetchMovies();
 }, []);
 
-};
+return (
+  <section className="min-h-screen bg-[#0B0912] px-8 py-12">
+    <div className="max-w-7xl mx-auto">
+
+      <h1 className="text-4xl font-bold text-white mb-8">
+        Explore <span className="text-purple-500">Movies</span>
+      </h1>
+
+      {loading ? (
+        <p className="text-white text-lg">Loading movies...</p>
+      ) : (
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+
+          {movie.map((item) => (
+            <div
+              key={item.id}
+              className="group bg-[#15111F] rounded-2xl overflow-hidden border border-white/10 hover:border-purple-500/60 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-purple-900/20"
+            >
+              <div className="relative overflow-hidden">
+                <img
+                  src={
+                    item.poster_path
+                      ? `https://image.tmdb.org/t/p/w500${item.poster_path}`
+                      : "https://placehold.co/500x750?text=No+Poster"
+                  }
+                  alt={item.title}
+                  className="w-full h-72 object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+
+                <span className="absolute top-3 right-3 bg-black/80 text-yellow-400 text-xs font-bold px-3 py-2 rounded-lg">
+                  ⭐ {item.vote_average.toFixed(1)}
+                </span>
+              </div>
+
+              <div className="p-4">
+                <h3 className="text-white font-semibold text-base truncate group-hover:text-purple-400 transition-colors">
+                  {item.title}
+                </h3>
+
+                <p className="text-gray-400 text-sm mt-2">
+                  {item.release_date?.slice(0, 4) || "N/A"}
+                </p>
+
+                <Link to="MovieDeatils" className="w-full mt-4 py-2 rounded-lg bg-purple-600/15 text-purple-400 font-medium text-sm hover:bg-purple-600 hover:text-white transition-all duration-300">
+                  View Details
+                </Link>
+              </div>
+            </div>
+          ))}
+
+        </div>
+      )}
+
+    </div>
+  </section>
+);}

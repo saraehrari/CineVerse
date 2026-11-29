@@ -46,9 +46,52 @@ return (
   <section className="min-h-screen bg-[#0B0912] px-8 py-12">
     <div className="max-w-7xl mx-auto">
 
-      <h1 className="text-4xl font-bold text-white mb-8">
-        Explore <span className="text-purple-500">Movies</span>
-      </h1>
+      <section className="bg-[#0B0912] px-6 pt-16 pb-12">
+  <div className="max-w-5xl mx-auto text-center">
+
+    <p className="text-purple-400 uppercase tracking-[4px] text-sm font-semibold mb-4">
+      Discover Your Next Movie
+    </p>
+
+    <h1 className="text-4xl md:text-5xl font-bold text-white mb-5">
+      Find Your <span className="text-purple-500">Favorite</span> Movies
+    </h1>
+
+    <p className="text-gray-400 text-base md:text-lg mb-10">
+      Search through thousands of movies and discover something amazing.
+    </p>
+
+    <div className="relative max-w-2xl mx-auto">
+      <input
+        type="text"
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+        placeholder="Search movies by title..."
+        className="w-full h-16 bg-[#171321] text-white
+        placeholder-gray-500 text-base
+        pl-16 pr-36 rounded-2xl
+        border border-purple-500/20
+        outline-none
+        focus:border-purple-500
+        focus:ring-4 focus:ring-purple-500/10
+        transition-all duration-300
+        shadow-lg shadow-purple-950/20"
+      />
+
+      <span className="absolute left-6 top-1/2 -translate-y-1/2 text-purple-400 text-2xl">
+        ⌕
+      </span>
+
+      <button className="absolute right-2 top-2 bottom-2 px-6
+        bg-purple-600 hover:bg-purple-500
+        text-white font-semibold rounded-xl
+        transition-all duration-300">
+        Search
+      </button>
+    </div>
+
+  </div>
+</section>
 
       {loading ? (
         <p className="text-white text-lg">Loading movies...</p>

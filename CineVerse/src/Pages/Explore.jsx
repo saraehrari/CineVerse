@@ -12,18 +12,30 @@ useEffect(() => {
   const fetchMovies = async () => {
     setLoading(true);
 
-    const response = await fetch(
-      "https://api.themoviedb.org/3/discover/movie",
-      {
-        headers: {
-          Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`,
-          accept: "application/json",
-        },
-      }
-    );
+    try {
+      const response = await fetch(
+        "https://api.themoviedb.org/3/discover/movie",
+        {
+          headers: {
+            Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`,
+            accept: "application/json",
+          },
+        }
+      );
 
-  const data = await response.json();
-setMovie(data.results);
+      if (!response.ok) {
+        throw new Error("Failed to fetch movies");
+      }
+
+      const data = await response.json();
+      setMovie(data.results);
+
+    } catch (error) {
+      console.error(error);
+
+    } finally {
+      setLoading(false);
+    }
   };
 
   fetchMovies();

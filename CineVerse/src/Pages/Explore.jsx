@@ -118,12 +118,24 @@ return (
         ⌕
       </span>
 
-      <button className="absolute right-2 top-2 bottom-2 px-6
+      <button onClick={handleSearch} className="absolute right-2 top-2 bottom-2 px-6
         bg-purple-600 hover:bg-purple-500
         text-white font-semibold rounded-xl
         transition-all duration-300">
         Search
       </button>
+
+      <button
+  onClick={handleReset}
+  title="Reset Search"
+  className="px-4 py-3 rounded-xl bg-[#171321]
+  text-purple-400 border border-purple-500/20
+  hover:bg-purple-600 hover:text-white
+  transition-all duration-300
+  active:scale-95"
+>
+  <span className="text-xl">↻</span>
+</button>s
     </div>
 
   </div>

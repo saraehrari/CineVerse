@@ -42,6 +42,42 @@ useEffect(() => {
   fetchMovies();
 }, []);
 
+
+/*FUNCTION*/
+const handleSearch = async () => {
+  if (!search.trim()) return;
+
+  setLoading(true);
+
+  try {
+    const response = await fetch(
+      `https://api.themoviedb.org/3/search/movie?query=${encodeURIComponent(search)}`,
+      {
+        headers: {
+          Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`,
+          accept: "application/json",
+        },
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Search failed");
+    }
+
+    const data = await response.json();
+
+    setMovie(data.results);
+
+  } catch (error) {
+    console.error(error);
+
+  } finally {
+    setLoading(false);
+  }
+};
+
+
+
 return (
   <section className="min-h-screen bg-[#0B0912] px-8 py-12">
     <div className="max-w-7xl mx-auto">

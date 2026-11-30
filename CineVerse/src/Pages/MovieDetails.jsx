@@ -5,7 +5,11 @@ export default function MovieDetails() {
   const { id } = useParams();
   const[movie, setMovie] = useEffect([]);
 
-
+ useEffect(()=>{
+   const fetchMovie = async () =>{
+      
+   }
+ })
 
 
 

@@ -43,7 +43,7 @@ useEffect(() => {
 }, []);
 
 
-/*FUNCTION*/
+/* FUNCTION SEARCH */
 const handleSearch = async () => {
   if (!search.trim()) return;
 
@@ -75,6 +75,9 @@ const handleSearch = async () => {
     setLoading(false);
   }
 };
+
+/* FUNCTION RESET */
+
 
 
 

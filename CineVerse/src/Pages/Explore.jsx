@@ -76,9 +76,6 @@ const handleSearch = async () => {
   }
 };
 
-/* FUNCTION RESET */
-
-
 
 
 return (
@@ -101,44 +98,49 @@ return (
     </p>
 
     <div className="relative max-w-2xl mx-auto">
-      <input
-        type="text"
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        placeholder="Search movies by title..."
-        className="w-full h-16 bg-[#171321] text-white
-        placeholder-gray-500 text-base
-        pl-16 pr-36 rounded-2xl
-        border border-purple-500/20
-        outline-none
-        focus:border-purple-500
-        focus:ring-4 focus:ring-purple-500/10
-        transition-all duration-300
-        shadow-lg shadow-purple-950/20"
-      />
 
-      <span className="absolute left-6 top-1/2 -translate-y-1/2 text-purple-400 text-2xl">
-        ⌕
-      </span>
+    <div className="relative max-w-2xl mx-auto">
 
-      <button onClick={handleSearch} className="absolute right-2 top-2 bottom-2 px-6
-        bg-purple-600 hover:bg-purple-500
-        text-white font-semibold rounded-xl
-        transition-all duration-300">
-        Search
-      </button>
+  <input
+    type="text"
+    value={search}
+    onChange={(e) => setSearch(e.target.value)}
+    placeholder="Search movies..."
+    className="w-full h-16 bg-[#171321] text-white
+    placeholder-gray-500 pl-14 pr-44 rounded-2xl
+    border border-purple-500/20 outline-none
+    focus:border-purple-500 transition-all duration-300"
+  />
 
-      <button
-  onClick={handleReset}
-  title="Reset Search"
-  className="px-4 py-3 rounded-xl bg-[#171321]
-  text-purple-400 border border-purple-500/20
-  hover:bg-purple-600 hover:text-white
-  transition-all duration-300
-  active:scale-95"
->
-  <span className="text-xl">↻</span>
-</button>s
+  {/* Search Icon */}
+  <span className="absolute left-6 top-1/2 -translate-y-1/2 text-purple-400 text-2xl">
+    ⌕
+  </span>
+
+  {/* Buttons */}
+  <div className="absolute right-2 top-2 bottom-2 flex gap-2">
+
+    <button
+      onClick={handleSearch}
+      className="px-5 bg-purple-600 hover:bg-purple-500
+      text-white font-semibold rounded-xl transition-all duration-300"
+    >
+      Search
+    </button>
+
+    <button
+      onClick={() => window.location.reload()}
+      title="Reset Search"
+      className="px-3 bg-[#252033] text-purple-400
+      border border-purple-500/20 rounded-xl
+      hover:bg-purple-600 hover:text-white
+      transition-all duration-300"
+    >
+      <span className="text-xl">↻</span>
+    </button>
+
+  </div>
+</div>
     </div>
 
   </div>

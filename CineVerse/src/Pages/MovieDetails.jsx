@@ -10,8 +10,9 @@ const [error, setError] = useState("");
 
 useEffect(() => {
    setLoading(true)
-   try{
+   setError("")
    const fetchMovie = async () => {
+      try{
     const response = await fetch(
       `https://api.themoviedb.org/3/movie/${id}`,
       {
@@ -21,22 +22,21 @@ useEffect(() => {
         },
       }
     );
+     if (!response.ok) {
+        throw new Error("Failed to fetch movie!");
+      }
+   const data = await response.json();
+      setMovie(data);
 
-    const data = await response.json();
+    } catch (error) {
+      setError(error.message);
 
-    setMovie(data);
+    } finally {
+      setLoading(false);
+    }
   };
-   fetchMovie();
-   }
-  
-  catch(error){
-   setError()
-  }
 
-  finally{
-   setLoading(false)
-  }
-
+  fetchMovie();
 }, [id]);
 
  

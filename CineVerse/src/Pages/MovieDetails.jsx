@@ -206,7 +206,7 @@ return (
   <Link
     to="/explore"
     className="group flex items-center justify-center gap-4
-    w-100 py-5 pt-4
+    w-100 py-5 pt-4 mt-4 mb-14
     bg-[#171321] text-purple-300
     border-2 border-purple-500/40
     rounded-2xl font-semibold text-lg

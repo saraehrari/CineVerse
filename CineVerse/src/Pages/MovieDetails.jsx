@@ -1,9 +1,9 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
 export default function MovieDetails() {
   const { id } = useParams();
-  const[movie, setMovie] = useEffect([]);
+  const[movie, setMovie] = useState(null);
   const [loading, setLoading] = useState(true);
 const [error, setError] = useState("");
 
@@ -53,6 +53,15 @@ useEffect(() => {
   src={`https://image.tmdb.org/t/p/w500${movie?.poster_path}`}
   alt={movie?.title}
 />
+{loading ? (
+  <p>Loading...</p>
+) : error ? (
+  <p>{error}</p>
+) : (
+  <h1>{movie?.title}</h1>
+)}
+ 
+
 </div>
   );
 }

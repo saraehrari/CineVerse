@@ -26,7 +26,7 @@ function App(){
                                     />
             <Route path="/Toprated" element={<Toprated />} />
              <Route path="/TVShows" element={<TVShows />} />
-              <Route path="favorite" element={<Favorite />} />
+              <Route path="/favorite" element={<Favorite />} />
 
       </Routes>
     </div>

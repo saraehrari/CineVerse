@@ -1,7 +1,8 @@
 export default function Favorite(){
     return(
-    <h1>
-        watch list
-    </h1>
+  <section>
+    <h1>My Favorite Page</h1>
+    <p>Here You Can Save Your Favorite</p>
+  </section>
     )
 }

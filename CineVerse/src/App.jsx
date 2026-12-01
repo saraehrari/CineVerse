@@ -20,7 +20,10 @@ function App(){
         <Route path="/" element={<Home />} />
          <Route path="/Aboutus" element={<Aboutus />} />
           <Route path="/Explore" element={<Explore />} />
-           <Route path="/MovieDetails.id" element={<MovieDetails />} />
+           <Route
+                path="/movie/:id"
+                  element={<MovieDetails />}
+                                    />
             <Route path="/Toprated" element={<Toprated />} />
              <Route path="/TVShows" element={<TVShows />} />
               <Route path="favorite" element={<Favorite />} />

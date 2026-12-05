@@ -201,6 +201,16 @@ return (
                 <span className="absolute top-3 right-3 bg-black/80 text-yellow-400 text-xs font-bold px-3 py-2 rounded-lg">
                   ⭐ {item.vote_average.toFixed(1)}
                 </span>
+<button
+  onClick={() => toggleFavorites(item)}
+  className={`absolute top-3 left-3 text-2xl ${
+    favorite.some((fav) => fav.id === item.id)
+      ? "text-red-500"
+      : "text-white"
+  }`}
+>
+  ♥
+</button>
 
               </div>
 

@@ -4,15 +4,14 @@ import { Link } from "react-router-dom";
 export default function Favorite({ favorite }) {
   return (
     // Main Favorite Page
-    <section className="min-h-screen bg-[#0B0912] text-white py-12 px-8">
-
+   <section className="min-h-screen bg-[#0B0912] text-white px-8 pt-24 pb-12">
       {/* Page Heading */}
       <h1 className="text-4xl font-bold text-center mb-4 my-6">
        Your Movie Collection 🎬
       </h1>
 
       <p className="text-gray-400 text-center text-lg">
-        Here You Can Save Your Favorite
+       Discover the movies that captured your heart. Your personal collection brings all your favorite films together in one place, making it easy to revisit the stories, characters, and unforgettable moments you love. Every movie has a story, and this is where yours begins.
       </p>
 
       {/* Responsive Movie Grid */}

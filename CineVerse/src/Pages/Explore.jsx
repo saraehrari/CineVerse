@@ -75,29 +75,26 @@ const handleSearch = async () => {
     setLoading(false);
   }
 
-
-
-  function toggleFavorites(movieItem){
-    const isFavorite= favorite.some(
-      (item) =>item.id === movieItem.id
-    )
-    
-  if(isFavorite){
-    setFavorite(
-
-       favorite.filter((item) => item.id !== movieItem.id)
-    )
-    
-  }
- else {
-  setFavorite([
-    ...favorite,
-    movieItem
-  ]);
-}
-  }
-
 };
+
+  function toggleFavorites(movieItem) {
+  const isFavorite = favorite.some(
+    (item) => item.id === movieItem.id
+  );
+
+  if (isFavorite) {
+    setFavorite(
+      favorite.filter((item) => item.id !== movieItem.id)
+    );
+  } else {
+    setFavorite([
+      ...favorite,
+      movieItem
+    ]);
+  }
+}
+
+
 
 
 

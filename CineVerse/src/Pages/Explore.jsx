@@ -4,10 +4,10 @@ import { Link } from "react-router-dom";
 /* STATES */
 export default function Explor(){
   const [movie, setMovie] =useState([]);
-  const[loading, setLoading] =useState(false)
-  const[sort, setSort]= useState("popularity.desc")
+  const [loading, setLoading] =useState(false)
+  const [sort, setSort]= useState("popularity.desc")
   const [search, setSearch] = useState("");
-
+  const [favorite, setFavorite] = useState([])
   /*USEEFECT*/
 useEffect(() => {
   const fetchMovies = async () => {
@@ -73,6 +73,14 @@ const handleSearch = async () => {
 
   } finally {
     setLoading(false);
+  }
+
+
+
+  function toggleFavorites(movieItem){
+    const isFavorite= favorite.some(
+      (item) =>
+    )
   }
 };
 

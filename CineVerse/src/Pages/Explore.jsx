@@ -83,9 +83,12 @@ const handleSearch = async () => {
     )
     
   if(isFavorite){
-    favorite.filter((item) => item.id !== movieItem.id)
-  }
+    setFavorite(
 
+       favorite.filter((item) => item.id !== movieItem.id)
+    )
+    
+  }
  else {
   setFavorite([
     ...favorite,

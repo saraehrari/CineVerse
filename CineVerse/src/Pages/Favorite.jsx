@@ -2,9 +2,6 @@ import { Link } from "react-router-dom";
 
 export default function Favorite({favorite}){
   
-  
-  
-  
   return(
   <section className="min-h-screen bg-[#0B0912] text-white py-12 px-8 #0B0912">
     <h1 className="text-4xl font-bold text-center mb-4">
@@ -60,8 +57,8 @@ export default function Favorite({favorite}){
           
           
           <Link
-  to={`/movie/${item.id}`}
-  className="text-purple-400 text-xl hover:translate-x-2 transition-all duration-300"
+            to={`/movie/${item.id}`}
+            className="text-purple-400 text-xl hover:translate-x-2 transition-all duration-300"
 >
   →
 </Link>

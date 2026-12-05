@@ -79,9 +79,18 @@ const handleSearch = async () => {
 
   function toggleFavorites(movieItem){
     const isFavorite= favorite.some(
-      (item) =>
+      (item) =>item.id === movieItem.id
     )
   }
+
+  if(favorite){
+    favorite.filter((item) => item.id !== movieItem.id)
+  }
+
+ 
+ else {
+  // Add movie
+}
 };
 
 

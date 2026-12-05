@@ -81,16 +81,17 @@ const handleSearch = async () => {
     const isFavorite= favorite.some(
       (item) =>item.id === movieItem.id
     )
-  }
-
-  if(favorite){
+    
+  if(isFavorite){
     favorite.filter((item) => item.id !== movieItem.id)
   }
 
- 
  else {
-  // Add movie
+  (...favorite)
 }
+ 
+  }
+
 };
 
 

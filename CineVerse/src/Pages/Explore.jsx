@@ -87,9 +87,11 @@ const handleSearch = async () => {
   }
 
  else {
-  (...favorite)
+  setFavorite([
+    ...favorite,
+    movieItem
+  ]);
 }
- 
   }
 
 };

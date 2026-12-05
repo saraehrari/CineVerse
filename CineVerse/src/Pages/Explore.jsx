@@ -70,7 +70,7 @@ export default function Explor({ favorite, setFavorite }) {
       if (!response.ok) {
         throw new Error("Search failed");
       }
-
+ 
       const data = await response.json();
       setMovie(data.results);
 

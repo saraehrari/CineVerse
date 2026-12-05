@@ -2,12 +2,12 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 /* STATES */
-export default function Explor(){
+export default function Explor({favorite, setFavorite}){
   const [movie, setMovie] =useState([]);
   const [loading, setLoading] =useState(false)
   const [sort, setSort]= useState("popularity.desc")
   const [search, setSearch] = useState("");
-  const [favorite, setFavorite] = useState([])
+ 
   /*USEEFECT*/
 useEffect(() => {
   const fetchMovies = async () => {

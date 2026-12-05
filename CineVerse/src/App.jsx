@@ -8,9 +8,11 @@ import Toprated from'./Pages/Toprated'
 import TVShows from'./Pages/TVShows'
 import Favorite from'./Pages/Favorite'
 import Navbar from "./Components/Navbar";
+import { useState } from "react";
 
 
 function App(){
+const [favorite, setFavorite] = useState([]);
 
   return(
     <div>
@@ -19,7 +21,15 @@ function App(){
       
         <Route path="/" element={<Home />} />
          <Route path="/Aboutus" element={<Aboutus />} />
-        <Explore favorite={favorite} setFavorite={setFavorite} />
+        <Route
+  path="/Explore"
+  element={
+    <Explore
+      favorite={favorite}
+      setFavorite={setFavorite}
+    />
+  }
+/>
 
            <Route
                 path="/movie/:id"

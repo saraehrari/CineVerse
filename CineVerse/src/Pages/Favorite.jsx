@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 export default function Favorite({favorite}){
   
   
@@ -55,9 +57,16 @@ export default function Favorite({favorite}){
           <span className="text-xs uppercase tracking-[2px] text-purple-400 font-semibold">
             Your Collection
           </span>
-          <span className="text-purple-400 text-xl group-hover:translate-x-1 transition-transform">
-            <Link  to={`/movie/${item.id}`}> → </Link>
-          </span>
+          
+          
+          <Link
+  to={`/movie/${item.id}`}
+  className="text-purple-400 text-xl hover:translate-x-2 transition-all duration-300"
+>
+  →
+</Link>
+                  
+
         </div>
       </div>
     </div>

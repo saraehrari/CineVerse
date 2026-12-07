@@ -126,8 +126,12 @@ const [loading, setLoading] = useState(false);
       </p>
     </div>
 
-    {/* Movie Cards will go here */}
-
+   {movie.map((item) => (
+  <div key={item.id}>
+    {item.title}
+    {item.rating}
+  </div>
+))}
   </div>
 
 </section>

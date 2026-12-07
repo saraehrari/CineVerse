@@ -11,6 +11,42 @@ const[movie, setMovie] = useState([]);
 const [loading, setLoading] = useState(false);
 
 
+
+ useEffect(() => {
+
+    const fetchtrandinMovies = async () => {
+      setLoading(true);
+ 
+      try {
+        const response = await fetch(
+          `https://api.themoviedb.org/3/trending/movie/week`,
+          {
+            headers: {
+              Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`,
+              accept: "application/json",
+            },
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch movies");
+        }
+
+        const data = await response.json();
+        setMovie(data.results);
+
+      } catch (error) {
+        console.error(error);
+
+      } finally {
+        setLoading(false);
+      }
+    };
+
+   fetchtrandinMovies();
+
+  }, []);
+
   return (
     <main>
       <section className="relative min-h-[700px] flex items-center overflow-hidden bg-[#0B0912]">

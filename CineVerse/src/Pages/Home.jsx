@@ -1,10 +1,15 @@
 
 import { Link } from "react-router-dom";
 import Navbar from "../Components/Navbar";
+import { useState } from "react";
 
 
 
 export default function Home() {
+
+const[movie, setMovie] = useState
+
+
   return (
     <main>
       <section className="relative min-h-[700px] flex items-center overflow-hidden bg-[#0B0912]">

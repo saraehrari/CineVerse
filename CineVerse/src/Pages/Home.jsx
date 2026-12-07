@@ -7,7 +7,8 @@ import { useState } from "react";
 
 export default function Home() {
 
-const[movie, setMovie] = useState
+const[movie, setMovie] = useState([]);
+const [loading, setLoading] = useState(false);
 
 
   return (

@@ -1,7 +1,7 @@
 
 import { Link } from "react-router-dom";
 import Navbar from "../Components/Navbar";
-import TopRated from "./Toprated";
+
 
 
 export default function Home() {
@@ -62,6 +62,34 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+
+{/* Trending Movies Section */}
+<section className="px-8 py-16">
+
+  <div className="max-w-7xl mx-auto">
+
+    {/* Section Heading */}
+    <div className="mb-10">
+      <p className="text-purple-400 uppercase tracking-[3px] text-sm font-semibold">
+        Discover What's Popular
+      </p>
+
+      <h2 className="text-3xl md:text-4xl font-bold text-white mt-3">
+        Trending <span className="text-purple-500">Now</span>
+      </h2>
+
+      <p className="text-gray-400 mt-3">
+        The movies everyone is talking about.
+      </p>
+    </div>
+
+    {/* Movie Cards will go here */}
+
+  </div>
+
+</section>
+
     </main>
   );
 }

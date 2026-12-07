@@ -125,11 +125,16 @@ const [loading, setLoading] = useState(false);
         The movies everyone is talking about.
       </p>
     </div>
-
-   {movie.map((item) => (
+{movie.map((item) => (
   <div key={item.id}>
-    {item.title}
-    {item.rating}
+    <img
+      src={`https://image.tmdb.org/t/p/w500${item.poster_path}`}
+      alt={item.title}
+    />
+
+    <h3>{item.title}</h3>
+
+    <p>⭐ {item.vote_average?.toFixed(1)}</p>
   </div>
 ))}
   </div>

@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 // Explore Movies Page
 export default function Explor({ favorite, setFavorite }) {
@@ -10,7 +10,8 @@ export default function Explor({ favorite, setFavorite }) {
   const [loading, setLoading] = useState(false);
   const [sort, setSort] = useState("popularity.desc");
   const [search, setSearch] = useState("");
-
+const [searchParams] = useSearchParams();
+const genreId = searchParams.get("genre");
 
   // ---------------- FETCH MOVIES ----------------
   useEffect(() => {
@@ -20,7 +21,7 @@ export default function Explor({ favorite, setFavorite }) {
  
       try {
         const response = await fetch(
-          `https://api.themoviedb.org/3/discover/movie?sort_by=${sort}`,
+          `https://api.themoviedb.org/3/discover/movie?sort_by=${sort}&with_genres={genreId || ""`,
           {
             headers: {
               Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`,

@@ -18,7 +18,6 @@ const genres = [
   { id: 16, name: "Animation" },
 ];
 
-
  useEffect(() => {
 
     const fetchtrandinMovies = async () => {
@@ -220,6 +219,50 @@ const genres = [
 
   </div>
 </section>
+
+
+
+{/* Explore By Genre */}
+<section className="px-8 py-20 bg-[#0B0912]">
+  <div className="max-w-7xl mx-auto">
+
+    {/* Heading */}
+    <div className="mb-10">
+      <p className="text-purple-400 uppercase tracking-[4px] text-xs font-bold mb-3">
+        Find Your Favorite
+      </p>
+
+      <h2 className="text-4xl font-extrabold text-white">
+        Explore By <span className="text-purple-500">Genre</span>
+      </h2>
+
+      <p className="text-gray-400 mt-3">
+        Discover movies that match your mood.
+      </p>
+    </div>
+
+    {/* Genre Cards */}
+    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5">
+{genres.map((genre) => (
+  <Link
+    key={genre.id}
+    to={`/Explore?genre=${genre.id}`}
+    className="group relative overflow-hidden rounded-2xl bg-[#171321] border border-white/10 p-7 text-center cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:border-purple-500/60"
+  >
+    <h3 className="text-white text-lg font-bold group-hover:text-purple-400">
+      {genre.name}
+    </h3>
+
+    <p className="text-gray-500 text-xs mt-2">
+      Explore Movies →
+    </p>
+  </Link>
+))}
+
+    </div>
+  </div>
+</section>
+
 
     </main>
   );

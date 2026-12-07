@@ -9,7 +9,14 @@ export default function Home() {
 
 const[movie, setMovie] = useState([]);
 const [loading, setLoading] = useState(false);
-
+const genres = [
+  { id: 28, name: "Action" },
+  { id: 35, name: "Comedy" },
+  { id: 10749, name: "Romance" },
+  { id: 27, name: "Horror" },
+  { id: 878, name: "Sci-Fi" },
+  { id: 16, name: "Animation" },
+];
 
 
  useEffect(() => {

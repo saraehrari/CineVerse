@@ -19,16 +19,17 @@ const genreId = searchParams.get("genre");
     const fetchMovies = async () => {
       setLoading(true);
  
-      try {
-        const response = await fetch(
-          `https://api.themoviedb.org/3/discover/movie?sort_by=${sort}&with_genres={genreId || ""`,
-          {
-            headers: {
-              Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`,
-              accept: "application/json",
-            },
-          }
-        );
+     
+try {
+  const response = await fetch(
+    `https://api.themoviedb.org/3/discover/movie?sort_by=${sort}&with_genres=${genreId || ""}`,
+    {
+      headers: {
+        Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`,
+        accept: "application/json",
+      },
+    }
+  );
 
         if (!response.ok) {
           throw new Error("Failed to fetch movies");
@@ -47,7 +48,7 @@ const genreId = searchParams.get("genre");
 
     fetchMovies();
 
-  }, [sort]);
+  }, [sort , genreId]);
 
 
   // ---------------- SEARCH MOVIES ----------------

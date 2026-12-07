@@ -62,7 +62,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-     <TopRated/>
     </main>
   );
 }

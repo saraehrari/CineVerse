@@ -302,14 +302,13 @@ const genres = [
 
       </div>
     )}
-
-
+</div>
+</section>
        {/* Upcoming Movies */}
-     
-
-<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <section>
+<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
  <h1>Upcoming Movies</h1>
-  {upcoming.map((item) => (
+  {upcoming.slice(0,6).map((item) => (
     <div
       key={item.id}
       className="bg-[#21172F] rounded-2xl overflow-hidden
@@ -356,12 +355,12 @@ const genres = [
   ))}
 
 </div>
-</div>
-</section>
 
 
 
 
+
+</section> 
 
     </main>
   );

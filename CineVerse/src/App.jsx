@@ -5,7 +5,6 @@ import { Route, Routes } from "react-router-dom";
 
 // Import Pages
 import Home from "./Pages/Home";
-import Aboutus from "./Pages/Aboutus";
 import Explore from "./Pages/Explore";
 import MovieDetails from "./Pages/MovieDetails";
 import Toprated from "./Pages/Toprated";
@@ -32,8 +31,6 @@ function App() {
         {/* Home Page */}
         <Route path="/" element={<Home />} />
 
-        {/* About Page */}
-        <Route path="/Aboutus" element={<Aboutus />} />
 
         {/* Explore Page - Pass Favorites as Props */}
         <Route

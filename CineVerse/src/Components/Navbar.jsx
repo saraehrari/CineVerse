@@ -12,7 +12,6 @@ export default function Navbar() {
         <div className="flex items-center gap-8">
           {[
             { name: "Home", path: "/" },
-            { name: "About Us", path: "/about" },
             { name: "Explore", path: "/explore" },
             { name: "Top Rated", path: "/top-rated" },
             { name: "TV Shows", path: "/tv-shows" },

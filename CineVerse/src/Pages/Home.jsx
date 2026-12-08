@@ -7,9 +7,9 @@ import { useEffect, useState } from "react";
 
 export default function Home() {
 
-const[movie, setMovie] = useState([]);
+const [movie, setMovie] = useState([]);
 const [loading, setLoading] = useState(false);
-
+const [upcoming, setUpcoming] = useState([])
 const genres = [
   { id: 28, name: "Action", icon: "⚔" },
   { id: 35, name: "Comedy", icon: "♜" },
@@ -52,6 +52,41 @@ const genres = [
     };
 
    fetchtrandinMovies();
+
+  }, []);
+
+   useEffect(() => {
+
+    const fetchupcoming = async () => {
+      setLoading(true);
+ 
+      try {
+        const response = await fetch(
+          `https://api.themoviedb.org/3/movie/upcoming`,
+          {
+            headers: {
+              Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`,
+              accept: "application/json",
+            },
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch movies");
+        }
+
+        const data = await response.json();
+        setUpcoming(data.results);
+
+      } catch (error) {
+        console.error(error);
+
+      } finally {
+        setLoading(false);
+      }
+    };
+
+   fetchupcoming();
 
   }, []);
 
@@ -268,7 +303,60 @@ const genres = [
       </div>
     )}
 
-  </div>
+
+       {/* Upcoming Movies */}
+     
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+ <h1>Upcoming Movies</h1>
+  {upcoming.map((item) => (
+    <div
+      key={item.id}
+      className="bg-[#21172F] rounded-2xl overflow-hidden
+      border border-purple-500/20 hover:border-purple-500/60
+      transition duration-300"
+    >
+      <div className="relative">
+        <img
+          src={`https://image.tmdb.org/t/p/w780${item.backdrop_path}`}
+          alt={item.title}
+          className="w-full h-52 object-cover"
+        />
+
+        <span className="absolute top-4 left-4 bg-purple-600
+        text-white text-xs font-bold px-3 py-2 rounded-full">
+          COMING SOON
+        </span>
+      </div>
+
+      <div className="p-5">
+        <h3 className="text-white text-xl font-bold mb-4">
+          {item.title}
+        </h3>
+
+        <div className="flex justify-between items-center">
+          <span className="text-gray-400 text-sm">
+            Release date
+          </span>
+
+          <span className="text-purple-400 text-sm font-semibold">
+            {item.release_date}
+          </span>
+        </div>
+
+        <div className="border-t border-purple-500/20 mt-4 pt-4
+        flex justify-between items-center">
+          <span className="text-gray-400 text-xs">
+            Upcoming release
+          </span>
+          <span className="text-purple-400 text-xl">🎟</span>
+        </div>
+      </div>
+    </div>
+  ))}
+
+</div>
+</div>
 </section>
 
 

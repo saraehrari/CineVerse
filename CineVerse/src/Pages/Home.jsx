@@ -12,6 +12,9 @@ export default function Home() {
   const [upcoming, setUpcoming] = useState([]);
   const [upcomingLoading, setUpcomingLoading] = useState(false);
 
+  const[popular, setPopular] = useState([]);
+  const[popularloading, setPopularloading] = useState(false);
+
   const genres = [
     { id: 28, name: "Action", icon: "⚔" },
     { id: 35, name: "Comedy", icon: "♜" },

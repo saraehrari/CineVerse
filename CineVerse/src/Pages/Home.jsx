@@ -445,9 +445,6 @@ export default function Home() {
         </div>
       </section>
 
-      
-
-
 {/* Popular People */}
 
 <section className="bg-[#0B0912] px-8 py-20">
@@ -547,6 +544,42 @@ export default function Home() {
       </button>
 
     </div>
+  </div>
+</section>
+
+{/*Top Picks Movies*/}
+<section>
+  <div>
+    <h1>Top Picks of This Week</h1>
+
+    {loadingtoppicks ? (
+      <div className="flex flex-col justify-center items-center py-16 gap-4">
+        <div className="w-12 h-12 border-4 border-purple-500/20 border-t-purple-500 rounded-full animate-spin"></div>
+
+        <p className="text-purple-300 text-sm animate-pulse">
+          Loading Top Picks Movie...
+        </p>
+      </div>
+    ) : (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        {toppicksmovie.slice(0, 6).map((item) => (
+          <div
+            key={item.id}
+            className="group relative bg-[#171321] rounded-2xl overflow-hidden border border-white/5 hover:border-purple-500/60 hover:-translate-y-2 transition-all duration-500"
+          >
+            <h1>{item.title}</h1>
+            <p>{item.vote_average}</p>
+          <img
+                      src={
+                        item.backdrop_path
+                          ? `https://image.tmdb.org/t/p/w780${item.backdrop_path}`
+                          : `https://image.tmdb.org/t/p/w500${item.poster_path}`
+                      }
+                      />
+          </div>
+        ))}
+      </div>
+    )}
   </div>
 </section>
 </main>

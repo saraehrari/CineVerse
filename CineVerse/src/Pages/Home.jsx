@@ -125,10 +125,10 @@ export default function Home() {
   {/*Top Picks Movie*/}
    useEffect(() => {
     const fetchTopPicks = async () => {
-      setToppicksMovie(true)
+      setToppicksloading(true)
       try {
         const response =await fetch(
-          `https://api.themoviedb.org/5/topPicks/week`,
+          `https://api.themoviedb.org/3/movie/top_rated`,
           {
             headers: {
               Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`,
@@ -343,6 +343,70 @@ export default function Home() {
         </div>
       </section>
 
+
+
+{/* Top Rated Movies */}
+<section className="bg-[#0B0912] px-6 md:px-10 py-12">
+  
+{/* Heading */}
+<div className="flex items-center justify-between mb-7">
+  <h1 className="text-white text-2xl md:text-3xl font-bold">
+    Top Rated Movies
+  </h1>
+
+  <Link
+    to="/Toprated"
+    className="text-purple-400 hover:text-purple-300 font-semibold text-sm md:text-base flex items-center gap-2 transition-colors duration-300"
+  >
+    View All Movies
+    <span>→</span>
+  </Link>
+</div>
+
+    {loadingtoppicks ? (
+      <div className="flex flex-col justify-center items-center py-16 gap-4">
+        <div className="w-12 h-12 border-4 border-purple-500/20 border-t-purple-500 rounded-full animate-spin"></div>
+
+        <p className="text-purple-300 text-sm animate-pulse">
+          Loading Top Rated Movies...
+        </p>
+      </div>
+    ) : (
+      <div className="flex gap-5 overflow-x-auto pb-5 snap-x snap-mandatory scrollbar-hide">
+
+        {toppicksmovie.slice(0, 10).map((item) => (
+          <div
+            key={item.id}
+            className="group min-w-[190px] sm:min-w-[220px] md:min-w-[230px] snap-start cursor-pointer"
+          >
+
+            {/* Movie Poster */}
+            <div className="h-[290px] md:h-[325px] overflow-hidden rounded-2xl bg-[#171321]">
+              <img
+                src={
+                  item.poster_path
+                    ? `https://image.tmdb.org/t/p/w500${item.poster_path}`
+                    : `https://image.tmdb.org/t/p/w780${item.backdrop_path}`
+                }
+                alt={item.title}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+
+            {/* Movie Title */}
+            <h2 className="text-white text-center font-semibold text-base mt-3 group-hover:text-purple-400 transition-colors duration-300 truncate">
+              {item.title}
+            </h2>
+          </div>
+        ))}
+
+      </div>
+    )}
+  
+</section>
+
+
+
       {/* Upcoming Movies */}
       <section className="bg-[#0B0912] py-16 px-6">
         <div className="max-w-7xl mx-auto">
@@ -444,7 +508,6 @@ export default function Home() {
           )}
         </div>
       </section>
-
 {/* Popular People */}
 
 <section className="bg-[#0B0912] px-8 py-20">
@@ -547,40 +610,7 @@ export default function Home() {
   </div>
 </section>
 
-{/*Top Picks Movies*/}
-<section>
-  <div>
-    <h1>Top Picks of This Week</h1>
 
-    {loadingtoppicks ? (
-      <div className="flex flex-col justify-center items-center py-16 gap-4">
-        <div className="w-12 h-12 border-4 border-purple-500/20 border-t-purple-500 rounded-full animate-spin"></div>
 
-        <p className="text-purple-300 text-sm animate-pulse">
-          Loading Top Picks Movie...
-        </p>
-      </div>
-    ) : (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-        {toppicksmovie.slice(0, 6).map((item) => (
-          <div
-            key={item.id}
-            className="group relative bg-[#171321] rounded-2xl overflow-hidden border border-white/5 hover:border-purple-500/60 hover:-translate-y-2 transition-all duration-500"
-          >
-            <h1>{item.title}</h1>
-            <p>{item.vote_average}</p>
-          <img
-                      src={
-                        item.backdrop_path
-                          ? `https://image.tmdb.org/t/p/w780${item.backdrop_path}`
-                          : `https://image.tmdb.org/t/p/w500${item.poster_path}`
-                      }
-                      />
-          </div>
-        ))}
-      </div>
-    )}
-  </div>
-</section>
 </main>
   )};

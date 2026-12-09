@@ -12,6 +12,7 @@ export default function Home() {
   const [upcoming, setUpcoming] = useState([]);
   const [upcomingLoading, setUpcomingLoading] = useState(false);
   const[popular, setPopular] = useState([]);
+  const [loadingpopular, setLoadingpopular] = useState(false)
 
 
   const genres = [
@@ -90,7 +91,7 @@ export default function Home() {
    // Popular People API
   useEffect(() => {
     const fetchPopular = async () => {
-     
+      setLoadingpopular(true)
       try {
         const response = await fetch(
           `https://api.themoviedb.org/6/person/popular`,
@@ -110,6 +111,9 @@ export default function Home() {
         setPopular(data.results);
       } catch (error) {
         console.error(error);
+      }
+      finally{
+        setLoadingpopular(false)
       }
     };
 

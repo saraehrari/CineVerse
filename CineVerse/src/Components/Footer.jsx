@@ -40,12 +40,6 @@ export default function Footer() {
               </li>
 
               <li>
-                <Link to="/Aboutus" className="hover:text-purple-400 transition-colors">
-                  About Us
-                </Link>
-              </li>
-
-              <li>
                 <Link to="/Explore" className="hover:text-purple-400 transition-colors">
                   Explore Movies
                 </Link>
@@ -127,7 +121,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Footer */}
-        <div className="border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-center gap-4">
+        <div className="border-t border-white/10 pt-6 flex flex-col md:flex-col items-center justify-center gap-4">
 
           <p className="text-gray-500 text-xs text-center">
             © {new Date().getFullYear()} CineVerse. All rights reserved.

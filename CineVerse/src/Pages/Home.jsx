@@ -442,12 +442,23 @@ export default function Home() {
         id="people-carousel"
         className="flex gap-8 overflow-x-auto scroll-smooth pb-4 snap-x snap-mandatory scrollbar-hide"
       >
+        {loadingpopular? (
+            <div className="flex flex-col justify-center items-center py-16 gap-4">
+              <div className="w-12 h-12 border-4 border-purple-500/20 border-t-purple-500 rounded-full animate-spin"></div>
+
+              <p className="text-purple-300 text-sm animate-pulse">
+                Loading upcoming movies...
+              </p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
 
   {popular.slice(0, 15).map((item) => (
     <div
       key={item.id}
       className="group min-w-[160px] sm:min-w-[190px] flex flex-col items-center snap-start"
     >
+      
 
             {/* Circular Image */}
             <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden border-4 border-white/10 group-hover:border-purple-500 transition-all duration-500 shadow-lg group-hover:shadow-purple-500/30">
@@ -476,7 +487,7 @@ export default function Home() {
           </div>
         ))}
       </div>
-
+       
       {/* Previous Button */}
       <button
         onClick={() =>
@@ -516,10 +527,11 @@ export default function Home() {
       >
         ›
       </button>
-
-    </div>
+    
+ 
   </div>
-</section>
+  
+  </section>
 
 
     </main>

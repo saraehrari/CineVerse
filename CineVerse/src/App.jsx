@@ -13,6 +13,7 @@ import Favorite from "./Pages/Favorite";
 
 // Import Components
 import Navbar from "./Components/Navbar";
+import Footer from "./Components/Footer";
 
 function App() {
 
@@ -68,7 +69,9 @@ function App() {
         />
 
       </Routes>
+       <Footer />
     </div>
+   
   );
 }
 

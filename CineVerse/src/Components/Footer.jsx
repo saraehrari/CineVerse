@@ -110,27 +110,24 @@ export default function Footer() {
 
             <div className="flex items-center gap-3">
 
-            <a
-  href="#"
-  className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:bg-purple-600 hover:text-white transition-all duration-300"
->
-  X
-</a>
+         <a href="#" className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:bg-purple-600 hover:text-white transition-all duration-300">
+                X
+              </a>
 
-<a
-  href="#"
-  className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:bg-purple-600 hover:text-white transition-all duration-300"
->
-  FB
-</a>
+              <a href="#" className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:bg-purple-600 hover:text-white transition-all duration-300">
+                IG
+              </a>
 
+              <a href="#" className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:bg-purple-600 hover:text-white transition-all duration-300">
+                FB
+              </a>
             </div>
           </div>
 
         </div>
 
         {/* Bottom Footer */}
-        <div className="border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-center gap-4">
 
           <p className="text-gray-500 text-xs text-center">
             © {new Date().getFullYear()} CineVerse. All rights reserved.

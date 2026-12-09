@@ -3,7 +3,7 @@
 
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
-import Footer from "../Components/Footer";
+
 
 
 export default function Home() {
@@ -611,7 +611,7 @@ export default function Home() {
   </div>
 </section>
 
-<Footer/>
+
 
 </main>
   )};

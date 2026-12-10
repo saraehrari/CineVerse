@@ -13,7 +13,7 @@ export default function Navbar() {
           {[
             { name: "Home", path: "/" },
             { name: "Explore", path: "/explore" },
-            { name: "TV Shows", path: "/tv-shows" },
+            { name: "TV Shows", path: "/tvshows" },
             { name: "Favorite", path: "/Favorite" },
           ].map((item) => (
             <NavLink

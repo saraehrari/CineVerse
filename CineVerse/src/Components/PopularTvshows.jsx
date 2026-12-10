@@ -5,7 +5,7 @@ export default function PopularTvshows(){
     const[tvshows,setTvshows] = useState([]);
     const[loadingshows, setLoadingshow] = useState(false);
 
-    // Popular People API
+    // Popular TV Shows API
   useEffect(() => {
     const fetchpopularShow = async () => {
       setLoadingshow(true)
@@ -54,7 +54,7 @@ export default function PopularTvshows(){
         <div className="w-12 h-12 border-4 border-purple-500/20 border-t-purple-500 rounded-full animate-spin"></div>
 
         <p className="text-purple-300 text-sm animate-pulse">
-          Loading Top Rated Movies...
+          Loading Popular TV Shows...
         </p>
       </div>
     ) : (

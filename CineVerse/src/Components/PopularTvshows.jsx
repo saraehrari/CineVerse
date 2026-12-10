@@ -11,7 +11,7 @@ export default function PopularTvshows(){
       setLoadingshow(true)
       try {
         const response =await fetch(
-          `https://api.themoviedb.org//3/tv/popular`,
+          `https://api.themoviedb.org/3/tv/popular`,
           {
             headers: {
               Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`,

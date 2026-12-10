@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 
  export default function TopRated(){
     const [topmovie, setTopMovie]= useState([]);
@@ -47,14 +46,6 @@ import { Link } from "react-router-dom";
         <h1 className="text-white text-2xl md:text-3xl font-bold">
          Top Rated Movies
         </h1>
-        <Link
-            to="/Toprated"
-             className="text-purple-400 hover:text-purple-300 font-semibold text-sm md:text-base flex items-center gap-2 transition-colors duration-300"
-        >
-             View All Movies
-            <span>→</span>
-                                                  
-          </Link>
           </div>
  
     {loadingtopmovie ? (
@@ -68,7 +59,7 @@ import { Link } from "react-router-dom";
     ) : (
       <div className="flex gap-5 overflow-x-auto pb-5 snap-x snap-mandatory scrollbar-hide">
 
-        {topmovie.map((item) => (
+        {topmovie.slice(0,20).map((item) => (
           <div
             key={item.id}
             className="group min-w-[190px] sm:min-w-[220px] md:min-w-[230px] snap-start cursor-pointer"

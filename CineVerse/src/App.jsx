@@ -7,7 +7,6 @@ import { Route, Routes } from "react-router-dom";
 import Home from "./Pages/Home";
 import Explore from "./Pages/Explore";
 import MovieDetails from "./Pages/MovieDetails";
-import Toprated from "./Pages/Toprated";
 import TVShows from "./Pages/TVShows";
 import Favorite from "./Pages/Favorite";
 
@@ -48,12 +47,6 @@ function App() {
         <Route
           path="/movie/:id"
           element={<MovieDetails />}
-        />
-
-        {/* Top Rated Movies Page */}
-        <Route
-          path="/Toprated"
-          element={<Toprated />}
         />
 
         {/* TV Shows Page */}

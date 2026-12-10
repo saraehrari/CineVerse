@@ -44,18 +44,18 @@ import { Link } from "react-router-dom";
   
      {/* Heading */}
        <div className="flex items-center justify-between mb-7">
-          <h1 className="text-white text-2xl md:text-3xl font-bold">
-             Top Rated Movies
-                 </h1>
-                     <Link
-                          to="/Toprated"
-                               className="text-purple-400 hover:text-purple-300 font-semibold text-sm md:text-base flex items-center gap-2 transition-colors duration-300"
-                                    >
-                                       View All Movies
-                                       <span>→</span>
+        <h1 className="text-white text-2xl md:text-3xl font-bold">
+         Top Rated Movies
+        </h1>
+        <Link
+            to="/Toprated"
+             className="text-purple-400 hover:text-purple-300 font-semibold text-sm md:text-base flex items-center gap-2 transition-colors duration-300"
+        >
+             View All Movies
+            <span>→</span>
                                                   
-                                                  </Link>
-                                                       </div>
+          </Link>
+          </div>
  
     {loadingtopmovie ? (
       <div className="flex flex-col justify-center items-center py-16 gap-4">
@@ -68,7 +68,7 @@ import { Link } from "react-router-dom";
     ) : (
       <div className="flex gap-5 overflow-x-auto pb-5 snap-x snap-mandatory scrollbar-hide">
 
-        {topmovie.slice(0, 10).map((item) => (
+        {topmovie.map((item) => (
           <div
             key={item.id}
             className="group min-w-[190px] sm:min-w-[220px] md:min-w-[230px] snap-start cursor-pointer"

@@ -79,7 +79,7 @@ export default function PopularTvshows(){
               />
             </div>
 
-            {/* Movie Title */}
+            {/* Show Title */}
             <h2 className="text-white text-center font-semibold text-base mt-3 group-hover:text-purple-400 transition-colors duration-300 truncate">
               {item.title}
             </h2>

@@ -3,6 +3,42 @@ import { useEffect, useState } from "react";
 export default function PopularTvshows() {
   const [tvshows, setTvshows] = useState([]);
   const [loadingshows, setLoadingshow] = useState(false);
+  const [loading, setLoading] =useState(false)
+
+   // ---------------- SEARCH MOVIES ----------------
+  const handleSearch = async () => {
+
+    if (!search.trim()) return;
+
+    setLoading(true);
+
+    try {
+      const response = await fetch(
+        `https://api.themoviedb.org/3/search/movie?query=${encodeURIComponent(search)}`,
+        {
+          headers: {
+            Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`,
+            accept: "application/json",
+          },
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error("Search failed");
+      }
+ 
+      const data = await response.json();
+      setMovie(data.results);
+
+    } catch (error) {
+      console.error(error);
+
+    } finally {
+      setLoading(false);
+    }
+  };
+
+
 
   useEffect(() => {
     const fetchpopularShow = async () => {

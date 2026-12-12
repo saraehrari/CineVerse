@@ -48,10 +48,10 @@ export default function Hero() {
             </Link>
 
             <Link
-              to="/Toprated"
+              to="/tvshows"
               className="border border-white/30 hover:bg-white/10 text-white px-8 py-4 rounded-xl font-semibold transition duration-300"
             >
-              Top Rated Movies
+              Browse TV Show
             </Link>
           </div>
         </div>

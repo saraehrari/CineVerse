@@ -38,11 +38,11 @@ export default function PopularTvshows() {
    return (
   <>
     {/* Popular TV Shows */}
-    <section className="bg-[#0B0912] px-6 md:px-10 py-12">
+    <section className="bg-[#0B0912] px-6 md:px-10 py-12 ">
 
       {/* Heading */}
       <div className="flex items-center justify-between mb-7">
-        <h1 className="text-white text-2xl md:text-3xl font-bold">
+        <h1 className="text-white text-2xl md:text-3xl font-bold py-12">
           Popular TV Shows
         </h1>
       </div>

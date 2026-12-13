@@ -1,32 +1,44 @@
-/* Main Carousel */
+
+/* =================================
+   MAIN TV CAROUSEL
+================================= */
+
 .tv-carousel-wrapper {
   width: 100%;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
   perspective: 1400px;
   padding: 55px 0 70px;
 
-  background: radial-gradient(
-    ellipse at center,
-    #211b3b 0%,
-    #100f19 75%
-  );
+
+
+  scrollbar-width: none;
 }
 
-/* Carousel Track */
+.tv-carousel-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+/* =================================
+   CAROUSEL TRACK
+================================= */
+
 .tv-carousel-track {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
 
   width: max-content;
   position: relative;
-  left: 50%;
 
-  transform: translateX(-50%);
   transform-style: preserve-3d;
+  padding: 0 40px;
 }
 
-/* Cards */
+/* =================================
+   CARDS
+================================= */
+
 .tv-carousel-card {
   width: 155px;
   height: 225px;
@@ -50,9 +62,34 @@
     box-shadow 0.5s ease;
 
   will-change: transform;
+
+  animation: floatingCards 3s ease-in-out infinite;
 }
 
-/* Poster */
+/* Floating Animation */
+
+.tv-carousel-card:nth-child(2n) {
+  animation-delay: 0.5s;
+}
+
+.tv-carousel-card:nth-child(3n) {
+  animation-delay: 1s;
+}
+
+@keyframes floatingCards {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -12px;
+  }
+}
+
+/* =================================
+   POSTER
+================================= */
+
 .tv-poster {
   width: 100%;
   height: 100%;
@@ -66,7 +103,10 @@
   object-fit: cover;
 }
 
-/* Center Card */
+/* =================================
+   CENTER CARD
+================================= */
+
 .tv-carousel-card[data-offset="0"] {
   width: 195px;
   height: 285px;
@@ -80,7 +120,10 @@
     0 0 25px rgba(139,92,246,0.25);
 }
 
-/* Left Cards */
+/* =================================
+   LEFT CARDS
+================================= */
+
 .tv-carousel-card[data-offset="-1"] {
   z-index: 15;
   transform: rotateY(22deg) translateY(-5px) scale(.95);
@@ -101,7 +144,10 @@
   transform: rotateY(45deg) translateY(22px) scale(.65);
 }
 
-/* Right Cards */
+/* =================================
+   RIGHT CARDS
+================================= */
+
 .tv-carousel-card[data-offset="1"] {
   z-index: 15;
   transform: rotateY(-22deg) translateY(-5px) scale(.95);
@@ -122,23 +168,10 @@
   transform: rotateY(-45deg) translateY(22px) scale(.65);
 }
 
-/* Hide Far Cards */
-.tv-carousel-card:not(
-  [data-offset="0"],
-  [data-offset="1"],
-  [data-offset="2"],
-  [data-offset="3"],
-  [data-offset="4"],
-  [data-offset="-1"],
-  [data-offset="-2"],
-  [data-offset="-3"],
-  [data-offset="-4"]
-) {
-  opacity: 0;
-  pointer-events: none;
-}
+/* =================================
+   RATING
+================================= */
 
-/* Rating */
 .tv-rating {
   position: absolute;
   top: 10px;
@@ -155,7 +188,10 @@
   font-weight: 800;
 }
 
-/* Poster Overlay */
+/* =================================
+   POSTER OVERLAY
+================================= */
+
 .tv-poster-overlay {
   position: absolute;
   inset: 0;
@@ -165,7 +201,6 @@
   justify-content: flex-end;
 
   padding: 15px;
-
   opacity: 0;
 
   background: linear-gradient(
@@ -192,16 +227,29 @@
   margin-top: 5px;
 }
 
-/* Hover */
+/* =================================
+   HOVER
+================================= */
+
 .tv-carousel-card:hover {
   cursor: pointer;
-  box-shadow: 0 20px 45px rgba(139,92,246,.3);
+
+  box-shadow:
+    0 20px 45px rgba(139,92,246,.3);
 }
 
-/* Responsive */
+/* =================================
+   RESPONSIVE
+================================= */
+
 @media (max-width: 768px) {
+
   .tv-carousel-wrapper {
     padding: 45px 0 55px;
+  }
+
+  .tv-carousel-track {
+    padding: 0 30px;
   }
 
   .tv-carousel-card {
@@ -215,13 +263,6 @@
     height: 200px;
   }
 
-  .tv-carousel-card[data-offset="3"],
-  .tv-carousel-card[data-offset="-3"],
-  .tv-carousel-card[data-offset="4"],
-  .tv-carousel-card[data-offset="-4"] {
-    opacity: .5;
-  }
-
   .tv-poster-overlay {
     padding: 8px;
   }
@@ -232,6 +273,7 @@
 }
 
 @media (max-width: 480px) {
+
   .tv-carousel-card {
     width: 85px;
     height: 125px;
@@ -242,34 +284,4 @@
     width: 115px;
     height: 170px;
   }
-}
-
-/* Cinematic Floating Animation */
-
-.tv-carousel-card {
-  animation: floatingCards 3s ease-in-out infinite;
-}
-
-/* Different animation timing */
-.tv-carousel-card:nth-child(2n) {
-  animation-delay: 0.5s;
-}
-
-.tv-carousel-card:nth-child(3n) {
-  animation-delay: 1s;
-}
-
-@keyframes floatingCards {
-  0%, 100% {
-    translate: 0 0;
-  }
-
-  50% {
-    translate: 0 -12px;
-  }
-}
-
-/* Keep cards visible */
-.tv-carousel-card {
-  opacity: 1;
 }

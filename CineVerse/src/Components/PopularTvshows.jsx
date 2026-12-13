@@ -163,13 +163,8 @@ export default function PopularTvshows() {
           ) : (
             <div className="tv-carousel-wrapper">
               <div className="tv-carousel-track">
-
-               {tvshows.slice(0, 20).map((item, index) => {
-  const total = Math.min(tvshows.length, 20);
-
-  const offset =
-    ((index - activeIndex + total / 2) % total + total) %
-      total - total / 2;
+          {tvshows.slice(0, 20).map((item, index) => {
+       const offset = index - 4;
 
   return (
     <div
@@ -177,36 +172,32 @@ export default function PopularTvshows() {
       className="tv-carousel-card"
       data-offset={offset}
     >
+      <div className="tv-poster">
+        <img
+          src={
+            item.poster_path
+              ? `https://image.tmdb.org/t/p/w500${item.poster_path}`
+              : item.backdrop_path
+                ? `https://image.tmdb.org/t/p/w780${item.backdrop_path}`
+                : "/placeholder.png"
+          }
+          alt={item.name}
+        />
+
+        <div className="tv-rating">
+          ★ {item.vote_average?.toFixed(1)}
+        </div>
+
+        <div className="tv-poster-overlay">
+          <h3>{item.name}</h3>
+          <p>{item.first_air_date?.slice(0, 4)}</p>
+        </div>
+      </div>
+    </div>
+  );
+})}
      
-    
-                      <div className="tv-poster">
-
-                        <img
-                          src={
-                            item.poster_path
-                              ? `https://image.tmdb.org/t/p/w500${item.poster_path}`
-                              : item.backdrop_path
-                                ? `https://image.tmdb.org/t/p/w780${item.backdrop_path}`
-                                : "/placeholder.png"
-                          }
-                          alt={item.name}
-                        />
-
-                        <div className="tv-rating">
-                          ★ {item.vote_average?.toFixed(1)}
-                        </div>
-
-                        <div className="tv-poster-overlay">
-                          <h3>{item.name}</h3>
-                          <p>{item.first_air_date?.slice(0, 4)}</p>
-                        </div>
-
-                      </div>
-                    </div>
-                  );
-                })}
-
-              </div>
+                  </div>
             </div>
           )}
         </div>

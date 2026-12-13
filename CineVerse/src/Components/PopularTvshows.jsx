@@ -83,9 +83,7 @@ export default function PopularTvshows() {
         {/* Search Area */}
         <div className="max-w-7xl mx-auto mb-12">
 
-          {/* Heading */}
           <div className="mb-8">
-
             <h1 className="text-white text-3xl md:text-5xl font-extrabold tracking-tight mt-12">
               Discover TV <span className="text-purple-500">Shows</span>
             </h1>
@@ -163,52 +161,50 @@ export default function PopularTvshows() {
               No TV shows found. Try another search.
             </p>
           ) : (
+            <div className="tv-carousel-wrapper">
+              <div className="tv-carousel-track">
 
-            /* TV Shows Carousel */
-            <div className="relative">
-              <div className="flex gap-5 overflow-x-auto pb-6 snap-x snap-mandatory scrollbar-hide">
+               {tvshows.slice(0, 20).map((item, index) => {
+  const total = Math.min(tvshows.length, 20);
 
-                {tvshows.slice(0, 20).map((item) => (
-                  <div
-                    key={item.id}
-                    className="group min-w-[190px] sm:min-w-[220px] md:min-w-[230px] snap-start cursor-pointer"
-                  >
+  const offset =
+    ((index - activeIndex + total / 2) % total + total) %
+      total - total / 2;
 
-                    {/* Poster */}
-                    <div className="relative h-[290px] md:h-[325px] overflow-hidden rounded-2xl bg-[#171321] border border-white/5">
+  return (
+    <div
+      key={item.id}
+      className="tv-carousel-card"
+      data-offset={offset}
+    >
+     
+    
+                      <div className="tv-poster">
 
-                      <img
-                        src={
-                          item.poster_path
-                            ? `https://image.tmdb.org/t/p/w500${item.poster_path}`
-                            : item.backdrop_path
-                              ? `https://image.tmdb.org/t/p/w780${item.backdrop_path}`
-                              : "/placeholder.png"
-                        }
-                        alt={item.name}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                      />
+                        <img
+                          src={
+                            item.poster_path
+                              ? `https://image.tmdb.org/t/p/w500${item.poster_path}`
+                              : item.backdrop_path
+                                ? `https://image.tmdb.org/t/p/w780${item.backdrop_path}`
+                                : "/placeholder.png"
+                          }
+                          alt={item.name}
+                        />
 
-                      {/* Rating */}
-                      <div className="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-3 py-1 rounded-lg">
-                        <span className="text-yellow-400 text-xs font-bold">
+                        <div className="tv-rating">
                           ★ {item.vote_average?.toFixed(1)}
-                        </span>
+                        </div>
+
+                        <div className="tv-poster-overlay">
+                          <h3>{item.name}</h3>
+                          <p>{item.first_air_date?.slice(0, 4)}</p>
+                        </div>
+
                       </div>
                     </div>
-
-                    {/* Title */}
-                    <h3 className="text-white font-semibold text-base mt-3 group-hover:text-purple-400 transition-colors duration-300 truncate">
-                      {item.name}
-                    </h3>
-
-                    {/* Release Year */}
-                    <p className="text-gray-500 text-sm mt-1">
-                      {item.first_air_date?.slice(0, 4)}
-                    </p>
-
-                  </div>
-                ))}
+                  );
+                })}
 
               </div>
             </div>

@@ -285,3 +285,50 @@
     height: 170px;
   }
 }
+/* Keep all cards in their own positions */
+
+.tv-carousel-card[data-offset] {
+  width: 155px;
+  height: 225px;
+  margin: 0 10px;
+
+  transform: none !important;
+  opacity: 1;
+
+  flex-shrink: 0;
+}
+
+/* Floating animation */
+
+.tv-carousel-card {
+  animation: floatingCards 3s ease-in-out infinite;
+}
+
+.tv-carousel-card:nth-child(2n) {
+  animation-delay: 0.5s;
+}
+
+.tv-carousel-card:nth-child(3n) {
+  animation-delay: 1s;
+}
+
+@keyframes floatingCards {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -12px;
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .tv-carousel-card[data-offset] {
+    width: 105px;
+    height: 155px;
+    margin: 0 7px;
+  }
+}
+

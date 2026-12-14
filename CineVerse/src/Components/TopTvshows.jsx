@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 export default function TopTvshows() {
   const [topShows, setTopshows] = useState([]);
   const [loadingshow, setLoadingshow] = useState(false);
+  const [search, setSearch] = useState("");
 
   // Top Rated TV Shows
   useEffect(() => {
@@ -38,9 +39,106 @@ export default function TopTvshows() {
     fetchTopTVShows();
   }, []);
 
+
+  
+  // ---------------- SEARCH TV SHOWS ----------------
+  const handleSearch = async () => {
+    if (!search.trim()) return;
+
+    setLoadingshow(true);
+
+    try {
+      const response = await fetch(
+        `https://api.themoviedb.org/3/search/tv?query=${encodeURIComponent(search)}`,
+        {
+          headers: {
+            Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`,
+            accept: "application/json",
+          },
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error("TV Show search failed");
+      }
+
+      const data = await response.json();
+      setTvshows(data.results);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setLoadingshow(false);
+    }
+  };
+
+  // ---------------- INITIAL FETCH ----------------
+  useEffect(() => {
+    fetchpopularShow();
+  }, []);
+
+  // ---------------- RESET SEARCH ----------------
+  const handleReset = () => {
+    setSearch("");
+    fetchpopularShow();
+  };
+
+
   return (
-    <section className="bg-black">
+      <section className="bg-black">
      
+        {/* Search Area */}
+        <div className="max-w-7xl mx-auto mb-12">
+
+          <div className="mb-8">
+            <h1 className="text-white text-3xl md:text-5xl font-extrabold tracking-tight mt-12">
+              Discover TV <span className="text-purple-500">Shows</span>
+            </h1>
+
+            <p className="text-gray-400 mt-3 max-w-xl text-sm md:text-base leading-relaxed">
+              Explore amazing series, discover new stories, and find your next favorite show.
+            </p>
+          </div>
+
+          {/* Search Input */}
+          <div className="relative w-full max-w-3xl">
+            <div className="absolute inset-0 bg-purple-600/10 blur-xl rounded-2xl"></div>
+
+            <div className="relative flex items-center bg-[#171321] border border-purple-500/20 rounded-2xl p-2 focus-within:border-purple-500/70 focus-within:shadow-[0_0_25px_rgba(147,51,234,0.12)] transition-all duration-300">
+
+              <span className="text-purple-400 text-2xl pl-3">
+                ⌕
+              </span>
+
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && handleSearch()}
+                placeholder="Search your favorite TV shows..."
+                className="flex-1 min-w-0 h-12 bg-transparent text-white placeholder-gray-500 px-4 outline-none text-sm md:text-base"
+              />
+
+              <button
+                type="button"
+                onClick={handleSearch}
+                className="px-5 md:px-7 h-12 bg-purple-600 hover:bg-purple-500 text-white font-semibold rounded-xl transition-all duration-300 hover:shadow-lg hover:shadow-purple-600/20"
+              >
+                Search
+              </button>
+
+              <button
+                type="button"
+                onClick={handleReset}
+                title="Reset Search"
+                className="w-12 h-12 ml-2 bg-white/5 text-purple-400 rounded-xl hover:bg-purple-600 hover:text-white transition-all duration-300"
+              >
+                ↻
+              </button>
+            </div>
+          </div>
+        </div>
+
+    
       {/* Loading */}
       {loadingshow ? (
         <div className="flex flex-col justify-center items-center py-20 gap-4">

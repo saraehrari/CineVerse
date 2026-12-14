@@ -5,6 +5,7 @@ import TopRated from "../Components/TopRated";
 import Upcoming from "../Components/Upcoming";
 import Popular from "../Components/Popular";
 import Genre from "../Components/Genre";
+import PopularTvshows from "../Components/PopularTvshows";
 
 export default function Home() {
   return (
@@ -15,6 +16,7 @@ export default function Home() {
        <Trending/>
        <TopRated/>
       <Upcoming/>
+       <PopularTvshows/>
      <Popular/>
 
 </main>

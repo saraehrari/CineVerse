@@ -4,7 +4,6 @@ import TopTvshows from "../Components/TopTvshows";
 export default function TVShows(){
     return(
        <main>
-       
         <TopTvshows/>
        </main>
     )

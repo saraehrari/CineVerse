@@ -1,51 +1,55 @@
 
+
 import { useEffect, useState } from "react";
 
 export default function TopTvshows() {
   const [topShows, setTopshows] = useState([]);
   const [loadingshow, setLoadingshow] = useState(false);
   const [search, setSearch] = useState("");
+  const [isSearching, setIsSearching] = useState(false);
 
-  // Top Rated TV Shows
-  useEffect(() => {
-    const fetchTopTVShows = async () => {
-      setLoadingshow(true);
+  // ---------------- FETCH TOP RATED TV SHOWS ----------------
+  const fetchTopTVShows = async () => {
+    setLoadingshow(true);
+    setIsSearching(false);
 
-      try {
-        const response = await fetch(
-          `https://api.themoviedb.org/3/tv/top_rated`,
-          {
-            headers: {
-              Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`,
-              accept: "application/json",
-            },
-          }
-        );
-
-        if (!response.ok) {
-          throw new Error("Failed to fetch TV shows");
+    try {
+      const response = await fetch(
+        "https://api.themoviedb.org/3/tv/top_rated",
+        {
+          headers: {
+            Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`,
+            accept: "application/json",
+          },
         }
+      );
 
-        const data = await response.json();
-        setTopshows(data.results || []);
-
-      } catch (error) {
-        console.error(error);
-      } finally {
-        setLoadingshow(false);
+      if (!response.ok) {
+        throw new Error("Failed to fetch TV shows");
       }
-    };
 
+      const data = await response.json();
+      setTopshows(data.results || []);
+
+    } catch (error) {
+      console.error(error);
+      setTopshows([]);
+    } finally {
+      setLoadingshow(false);
+    }
+  };
+
+  // ---------------- INITIAL FETCH ----------------
+  useEffect(() => {
     fetchTopTVShows();
   }, []);
 
-
-  
   // ---------------- SEARCH TV SHOWS ----------------
   const handleSearch = async () => {
     if (!search.trim()) return;
 
     setLoadingshow(true);
+    setIsSearching(true);
 
     try {
       const response = await fetch(
@@ -63,98 +67,100 @@ export default function TopTvshows() {
       }
 
       const data = await response.json();
-      setTvshows(data.results);
+      setTopshows(data.results || []);
+
     } catch (error) {
       console.error(error);
+      setTopshows([]);
     } finally {
       setLoadingshow(false);
     }
   };
 
-  // ---------------- INITIAL FETCH ----------------
-  useEffect(() => {
-    fetchpopularShow();
-  }, []);
-
   // ---------------- RESET SEARCH ----------------
   const handleReset = () => {
     setSearch("");
-    fetchpopularShow();
+    fetchTopTVShows();
   };
 
-
   return (
-      <section className="bg-black">
-     
-        {/* Search Area */}
-        <div className="max-w-7xl mx-auto mb-12">
+    <section className="min-h-screen bg-[#0B0912] px-6 md:px-10 py-12">
 
-          <div className="mb-8">
-            <h1 className="text-white text-3xl md:text-5xl font-extrabold tracking-tight mt-12">
-              Discover TV <span className="text-purple-500">Shows</span>
-            </h1>
+      <div className="max-w-7xl mx-auto mb-12">
 
-            <p className="text-gray-400 mt-3 max-w-xl text-sm md:text-base leading-relaxed">
-              Explore amazing series, discover new stories, and find your next favorite show.
-            </p>
-          </div>
+        {/* Page Heading */}
+        <div className="mb-8">
+          <h1 className="text-white text-3xl md:text-5xl font-extrabold tracking-tight mt-12">
+            Discover TV <span className="text-purple-500">Shows</span>
+          </h1>
 
-          {/* Search Input */}
-          <div className="relative w-full max-w-3xl">
-            <div className="absolute inset-0 bg-purple-600/10 blur-xl rounded-2xl"></div>
-
-            <div className="relative flex items-center bg-[#171321] border border-purple-500/20 rounded-2xl p-2 focus-within:border-purple-500/70 focus-within:shadow-[0_0_25px_rgba(147,51,234,0.12)] transition-all duration-300">
-
-              <span className="text-purple-400 text-2xl pl-3">
-                ⌕
-              </span>
-
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && handleSearch()}
-                placeholder="Search your favorite TV shows..."
-                className="flex-1 min-w-0 h-12 bg-transparent text-white placeholder-gray-500 px-4 outline-none text-sm md:text-base"
-              />
-
-              <button
-                type="button"
-                onClick={handleSearch}
-                className="px-5 md:px-7 h-12 bg-purple-600 hover:bg-purple-500 text-white font-semibold rounded-xl transition-all duration-300 hover:shadow-lg hover:shadow-purple-600/20"
-              >
-                Search
-              </button>
-
-              <button
-                type="button"
-                onClick={handleReset}
-                title="Reset Search"
-                className="w-12 h-12 ml-2 bg-white/5 text-purple-400 rounded-xl hover:bg-purple-600 hover:text-white transition-all duration-300"
-              >
-                ↻
-              </button>
-            </div>
-          </div>
+          <p className="text-gray-400 mt-3 max-w-xl text-sm md:text-base leading-relaxed">
+            Explore amazing series, discover new stories, and find your next favorite show.
+          </p>
         </div>
 
-    
+        {/* Search Area */}
+        <div className="relative w-full max-w-3xl">
+
+          <h2 className="text-white text-2xl md:text-3xl font-bold mb-5">
+            {isSearching ? "Search Results" : "Top Rated TV Shows"}
+          </h2>
+
+          <div className="relative flex items-center bg-[#171321] border border-purple-500/20 rounded-2xl p-2 focus-within:border-purple-500/70 transition-all duration-300">
+
+            <span className="text-purple-400 text-2xl pl-3">
+              ⌕
+            </span>
+
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && handleSearch()}
+              placeholder="Search your favorite TV shows..."
+              className="flex-1 min-w-0 h-12 bg-transparent text-white placeholder-gray-500 px-4 outline-none text-sm md:text-base"
+            />
+
+            <button
+              type="button"
+              onClick={handleSearch}
+              className="px-5 md:px-7 h-12 bg-purple-600 hover:bg-purple-500 text-white font-semibold rounded-xl transition-all duration-300"
+            >
+              Search
+            </button>
+
+            <button
+              type="button"
+              onClick={handleReset}
+              title="Reset Search"
+              className="w-12 h-12 ml-2 bg-white/5 text-purple-400 rounded-xl hover:bg-purple-600 hover:text-white transition-all duration-300"
+            >
+              ↻
+            </button>
+
+          </div>
+        </div>
+      </div>
+
       {/* Loading */}
       {loadingshow ? (
         <div className="flex flex-col justify-center items-center py-20 gap-4">
           <div className="w-12 h-12 border-4 border-purple-500/20 border-t-purple-500 rounded-full animate-spin"></div>
-         
+
           <p className="text-purple-300 text-sm animate-pulse">
             Loading TV Shows...
           </p>
         </div>
+
       ) : topShows.length === 0 ? (
         <p className="text-gray-400 text-center py-16">
           No TV shows found.
         </p>
+
       ) : (
         <div className="tv-carousel-wrapper">
           <div className="tv-carousel-track">
+
             {topShows.slice(0, 20).map((item, index) => {
               const offset = index - 4;
 
@@ -165,6 +171,7 @@ export default function TopTvshows() {
                   data-offset={offset}
                 >
                   <div className="tv-poster">
+
                     <img
                       src={
                         item.poster_path
@@ -174,6 +181,7 @@ export default function TopTvshows() {
                             : "/placeholder.png"
                       }
                       alt={item.name}
+                      loading="lazy"
                     />
 
                     <div className="tv-rating">
@@ -184,13 +192,16 @@ export default function TopTvshows() {
                       <h3>{item.name}</h3>
                       <p>{item.first_air_date?.slice(0, 4)}</p>
                     </div>
+
                   </div>
                 </div>
               );
             })}
+
           </div>
         </div>
       )}
+
     </section>
   );
 }

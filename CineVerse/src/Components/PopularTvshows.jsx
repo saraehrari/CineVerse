@@ -1,115 +1,124 @@
 
+
 import { useEffect, useState } from "react";
 
 export default function PopularTvshows() {
   const [tvshows, setTvshows] = useState([]);
   const [loadingshows, setLoadingshow] = useState(false);
-  
 
-  // ---------------- FETCH POPULAR TV SHOWS ----------------
-  const fetchpopularShow = async () => {
-    setLoadingshow(true);
+  // Fetch Popular TV Shows
+  useEffect(() => {
+    const fetchpopularShow = async () => {
+      setLoadingshow(true);
 
-    try {
-      const response = await fetch(
-        "https://api.themoviedb.org/3/tv/popular",
-        {
-          headers: {
-            Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`,
-            accept: "application/json",
-          },
+      try {
+        const response = await fetch(
+          "https://api.themoviedb.org/3/tv/popular",
+          {
+            headers: {
+              Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`,
+              accept: "application/json",
+            },
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch TV shows");
         }
-      );
 
-      if (!response.ok) {
-        throw new Error("Failed to fetch TV shows");
+        const data = await response.json();
+        setTvshows(data.results || []);
+
+      } catch (error) {
+        console.error("Error fetching TV shows:", error);
+        setTvshows([]);
+      } finally {
+        setLoadingshow(false);
       }
+    };
 
-      const data = await response.json();
-      setTvshows(data.results);
-    } catch (error) {
-      console.error(error);
-    } finally {
-      setLoadingshow(false);
-    }
-  };
+    fetchpopularShow();
+  }, []);
 
   return (
-    <>
-      {/* TV Shows Section */}
-      <section className="min-h-screen bg-[#0B0912] px-6 md:px-10 py-12">
+    <section className="bg-[#0B0912] px-6 md:px-10 pt-8 pb-4">
 
-    
-        {/* Popular TV Shows */}
-        <div className="max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto">
 
-          <div className="flex items-center justify-between mb-8">
-            <div>
-              <p className="text-purple-400 text-xs font-bold tracking-[0.2em] uppercase mb-2">
-                What Everyone Is Watching
-              </p>
+        {/* Section Heading */}
+        <div className="mb-5">
+          <p className="text-purple-400 text-xs font-bold tracking-[0.2em] uppercase mb-2">
+            What Everyone Is Watching
+          </p>
 
-              <h2 className="text-white text-2xl md:text-3xl font-bold">
-                {search.trim() ? "Search Results" : "Popular TV Shows"}
-              </h2>
-            </div>
+          <h2 className="text-white text-2xl md:text-3xl font-bold">
+            Popular TV Shows
+          </h2>
+        </div>
+
+        {/* Loading */}
+        {loadingshows ? (
+          <div className="flex flex-col justify-center items-center py-12 gap-4">
+            <div className="w-12 h-12 border-4 border-purple-500/20 border-t-purple-500 rounded-full animate-spin"></div>
+
+            <p className="text-purple-300 text-sm animate-pulse">
+              Loading TV Shows...
+            </p>
           </div>
 
-          {/* Loading */}
-          {loadingshows ? (
-            <div className="flex flex-col justify-center items-center py-20 gap-4">
-              <div className="w-12 h-12 border-4 border-purple-500/20 border-t-purple-500 rounded-full animate-spin"></div>
+        ) : tvshows.length === 0 ? (
+          <p className="text-gray-400 text-center py-12">
+            No TV shows found.
+          </p>
 
-              <p className="text-purple-300 text-sm animate-pulse">
-                Loading TV Shows...
-              </p>
-            </div>
-          ) : tvshows.length === 0 ? (
-            <p className="text-gray-400 text-center py-16">
-              No TV shows found. Try another search.
-            </p>
-          ) : (
-            <div className="tv-carousel-wrapper">
-              <div className="tv-carousel-track">
-          {tvshows.slice(0, 20).map((item, index) => {
-       const offset = index - 4;
+        ) : (
+          /* TV Shows Carousel */
+          <div className="tv-carousel-wrapper mt-0 mb-0 pt-0">
 
-  return (
-    <div
-      key={item.id}
-      className="tv-carousel-card"
-      data-offset={offset}
-    >
-      <div className="tv-poster">
-        <img
-          src={
-            item.poster_path
-              ? `https://image.tmdb.org/t/p/w500${item.poster_path}`
-              : item.backdrop_path
-                ? `https://image.tmdb.org/t/p/w780${item.backdrop_path}`
-                : "/placeholder.png"
-          }
-          alt={item.name}
-        />
+            <div className="tv-carousel-track">
 
-        <div className="tv-rating">
-          ★ {item.vote_average?.toFixed(1)}
-        </div>
+              {tvshows.slice(0, 20).map((item, index) => {
+                const offset = index - 4;
 
-        <div className="tv-poster-overlay">
-          <h3>{item.name}</h3>
-          <p>{item.first_air_date?.slice(0, 4)}</p>
-        </div>
-      </div>
-    </div>
-  );
-})}
-     
+                return (
+                  <div
+                    key={item.id}
+                    className="tv-carousel-card"
+                    data-offset={offset}
+                  >
+                    <div className="tv-poster">
+
+                      <img
+                        src={
+                          item.poster_path
+                            ? `https://image.tmdb.org/t/p/w500${item.poster_path}`
+                            : item.backdrop_path
+                              ? `https://image.tmdb.org/t/p/w780${item.backdrop_path}`
+                              : "/placeholder.png"
+                        }
+                        alt={item.name}
+                        loading="lazy"
+                      />
+
+                      <div className="tv-rating">
+                        ★ {item.vote_average?.toFixed(1)}
+                      </div>
+
+                      <div className="tv-poster-overlay">
+                        <h3>{item.name}</h3>
+                        <p>{item.first_air_date?.slice(0, 4)}</p>
+                      </div>
+
+                    </div>
                   </div>
+                );
+              })}
+
             </div>
-          )}
-        </div>
-      </section>
-    </>
+          </div>
+        )}
+
+      </div>
+    </section>
   );
 }

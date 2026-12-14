@@ -15,8 +15,8 @@ export default function Home() {
       <Genre/>
        <Trending/>
        <TopRated/>
+         <PopularTvshows/>
       <Upcoming/>
-       <PopularTvshows/>
      <Popular/>
 
 </main>

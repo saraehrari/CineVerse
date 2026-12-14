@@ -40,11 +40,12 @@ export default function TopTvshows() {
 
   return (
     <section className="bg-black">
+     
       {/* Loading */}
       {loadingshow ? (
         <div className="flex flex-col justify-center items-center py-20 gap-4">
           <div className="w-12 h-12 border-4 border-purple-500/20 border-t-purple-500 rounded-full animate-spin"></div>
-
+         
           <p className="text-purple-300 text-sm animate-pulse">
             Loading TV Shows...
           </p>

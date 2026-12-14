@@ -39,7 +39,7 @@ export default function TopTvshows() {
   }, []);
 
   return (
-    <section>
+    <section className="bg-black">
       {/* Loading */}
       {loadingshow ? (
         <div className="flex flex-col justify-center items-center py-20 gap-4">

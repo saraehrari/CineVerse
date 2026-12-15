@@ -9,3 +9,64 @@
     display: none;
   }
 }
+
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #08080C;
+  --bg-secondary: #17151F;
+  --bg-card: #121118;
+
+  --color-primary: #7C3AED;
+  --color-secondary: #A78BFA;
+  --color-hover: #6D28D9;
+
+  --text-primary: #F5F3FA;
+  --text-secondary: #A1A1AA;
+  --border-color: #292533;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--color-primary);
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-hover);
+  box-shadow: 0 0 20px #7c3aed50;
+}
+
+/* Movie cards */
+.movie-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+}
+
+.movie-card:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-6px);
+  box-shadow: 0 8px 25px #7c3aed20;
+}
+
+/* Section headings */
+.section-title span {
+  color: var(--color-secondary);
+}
+
+/* Active navigation */
+.nav-link.active {
+  color: var(--color-secondary);
+}
+
+/* Rating */
+.rating {
+  color: var(--color-secondary);
+}

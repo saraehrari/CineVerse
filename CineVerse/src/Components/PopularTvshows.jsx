@@ -44,57 +44,57 @@ export default function PopularTvshows() {
 
       <div className="max-w-7xl mx-auto">
 
-       {/* Heading */}
-<div className="flex items-end justify-between mb-7">
+        {/* Heading */}
+        <div className="flex items-center justify-between mb-7">
 
-  <div>
-    <p className="text-[#A78BFA] text-xs font-bold uppercase tracking-[3px] mb-2">
-      The series collection
-    </p>
+          <div>
+            <p className="text-[#A78BFA] text-xs font-bold uppercase tracking-[3px] mb-2">
+              Your next binge
+            </p>
 
-    <h2 className="text-3xl sm:text-4xl font-bold text-white">
-      Explore TV <span className="text-[#7C3AED]">Shows</span>
-    </h2>
+            <h2 className="text-white text-3xl sm:text-4xl font-bold">
+              TV <span className="text-[#7C3AED]">Spotlight</span>
+            </h2>
 
-    <p className="text-gray-500 text-sm mt-2">
-      Discover remarkable stories and unforgettable characters.
-    </p>
-  </div>
+            <p className="text-gray-500 text-sm mt-2">
+              Find a series that keeps you watching.
+            </p>
+          </div>
 
-  <Link
-    to="/tvShows"
-    className="shrink-0 text-sm font-semibold text-[#A78BFA] hover:text-white transition-colors flex items-center gap-2"
-  >
-    View All Shows
-    <span className="text-lg">→</span>
-  </Link>
+          <Link
+            to="/tvShows"
+            className="text-sm text-[#A78BFA] font-semibold hover:text-white transition-colors whitespace-nowrap"
+          >
+            View All <span className="text-lg">→</span>
+          </Link>
 
-</div>
+        </div>
 
         {/* Loading */}
         {loadingshows ? (
-          <div className="py-16 flex justify-center">
+
+          <div className="flex justify-center py-16">
             <div className="w-9 h-9 border-2 border-[#7C3AED]/20 border-t-[#7C3AED] rounded-full animate-spin"></div>
           </div>
 
         ) : tvshows.length === 0 ? (
+
           <p className="text-center text-gray-400 py-16">
             No TV shows found.
           </p>
 
         ) : (
 
-          /* Horizontal TV Collection */
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          /* Poster Gallery */
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-4 gap-y-6">
 
-            {tvshows.slice(0, 9).map((item) => (
-              <article
-                key={item.id}
-                className="flex gap-3 bg-[#121118] p-3 rounded-lg border border-white/[0.06] hover:border-[#7C3AED]/50 transition-colors duration-300"
-              >
+            {tvshows.slice(0, 10).map((item, index) => (
+
+              <article key={item.id} className="group min-w-0">
 
                 {/* Poster */}
-                <div className="w-24 sm:w-28 shrink-0 aspect-[2/3] overflow-hidden rounded-md bg-[#1B1823]">
+                <div className="relative aspect-[2/3] overflow-hidden rounded-lg bg-[#17151F]">
+
                   <img
                     src={
                       item.poster_path
@@ -105,40 +105,48 @@ export default function PopularTvshows() {
                     }
                     alt={item.name}
                     loading="lazy"
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
+
+                  {/* Rating */}
+                  <div className="absolute top-2 left-2 bg-black/80 px-2 py-1 rounded text-xs font-bold text-white">
+                    <span className="text-[#A78BFA]">★</span>{" "}
+                    {item.vote_average?.toFixed(1) || "N/A"}
+                  </div>
+
+                  {/* Hover Overlay */}
+                  <div className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-3">
+                    <div className="text-center">
+                      <span className="text-[#A78BFA] text-xs font-bold uppercase tracking-widest">
+                        TV Series
+                      </span>
+
+                      <p className="text-white text-sm font-semibold mt-2 line-clamp-3">
+                        {item.overview || "Discover this series."}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Index */}
+                  <span className="absolute bottom-2 right-2 text-white/70 text-xs font-bold">
+                    #{String(index + 1).padStart(2, "0")}
+                  </span>
+
                 </div>
 
                 {/* Details */}
-                <div className="flex flex-col justify-between min-w-0 py-1">
+                <div className="pt-3">
+                  <h3 className="text-white text-sm font-semibold truncate group-hover:text-[#A78BFA] transition-colors">
+                    {item.name}
+                  </h3>
 
-                  <div>
-                    <span className="text-[#A78BFA] text-[10px] font-bold uppercase tracking-widest">
-                      TV Series
-                    </span>
-
-                    <h3 className="text-white font-semibold text-sm sm:text-base mt-2 line-clamp-2">
-                      {item.name}
-                    </h3>
-
-                    <p className="text-gray-500 text-xs mt-2">
-                      {item.first_air_date?.slice(0, 4) || "Release date unavailable"}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center justify-between mt-4">
-                    <span className="text-[#A78BFA] text-xs font-semibold">
-                      ★ {item.vote_average?.toFixed(1) || "N/A"}
-                    </span>
-
-                    <span className="text-gray-500 text-[10px]">
-                      TMDB
-                    </span>
-                  </div>
-
+                  <p className="text-gray-500 text-xs mt-1">
+                    {item.first_air_date?.slice(0, 4) || "Release date unavailable"}
+                  </p>
                 </div>
 
               </article>
+
             ))}
 
           </div>
@@ -148,4 +156,3 @@ export default function PopularTvshows() {
     </section>
   );
 }
-

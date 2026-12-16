@@ -10,7 +10,7 @@ const [loading, setLoading] = useState(false)
       setLoading(true);
       try {
         const response = await fetch(
-          `https://api.themoviedb.org/3/movie/top_rated`,
+          `https://api.themoviedb.org/3/trending/top`,
           {
             headers: {
               Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`,
@@ -102,6 +102,6 @@ const [loading, setLoading] = useState(false)
 
     </section>
   );
-}
+};
 
-}; 
+ 

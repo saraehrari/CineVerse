@@ -102,8 +102,6 @@ export default function TopTvshows() {
         {/* Search Area */}
         <div className="relative w-full max-w-3xl">
 
-          
-
           <div className="relative flex items-center bg-[#171321] border border-purple-500/20 rounded-2xl p-2 focus-within:border-purple-500/70 transition-all duration-300">
 
             <span className="text-purple-400 text-2xl pl-3">

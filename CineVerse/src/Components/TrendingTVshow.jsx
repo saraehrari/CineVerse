@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-
+export default function TrendingTVshow(){
 const [trendingmovie,setTrendingmovie] = useState("")
 const [loading, setLoading] = useState(false)
 
@@ -104,4 +104,4 @@ const [loading, setLoading] = useState(false)
   );
 }
 
-        
+}; 

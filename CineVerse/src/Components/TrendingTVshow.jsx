@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function TrendingTVshow(){
 const [trendingmovie,setTrendingmovie] = useState("")
@@ -10,7 +10,7 @@ const [loading, setLoading] = useState(false)
       setLoading(true);
       try {
         const response = await fetch(
-          `https://api.themoviedb.org/3/trending/top`,
+          `https://api.themoviedb.org/3/trending/tv/week`,
           {
             headers: {
               Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`,

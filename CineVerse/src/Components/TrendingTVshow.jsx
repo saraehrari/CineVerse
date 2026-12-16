@@ -4,7 +4,7 @@ export default function TrendingTVshow(){
 const [trendingmovie,setTrendingmovie] = useState("")
 const [loading, setLoading] = useState(false)
 
-// ---------------- FETCH TOP RATED TV SHOWS ----------------
+// ---------------- FETCH TEANDING TV SHOWS ----------------
   const fetchTopTVShows = async () => {
    setLoading(true);
 

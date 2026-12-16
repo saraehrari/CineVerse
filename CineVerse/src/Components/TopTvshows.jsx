@@ -102,9 +102,7 @@ export default function TopTvshows() {
         {/* Search Area */}
         <div className="relative w-full max-w-3xl">
 
-          <h2 className="text-white text-2xl md:text-3xl font-bold mb-5">
-            {isSearching ? "Search Results" : "Top Rated TV Shows"}
-          </h2>
+          
 
           <div className="relative flex items-center bg-[#171321] border border-purple-500/20 rounded-2xl p-2 focus-within:border-purple-500/70 transition-all duration-300">
 

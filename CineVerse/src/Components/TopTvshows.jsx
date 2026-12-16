@@ -138,14 +138,29 @@ export default function TopTvshows() {
         </div>
       </div>
 
+      {/* TV Shows Section Title */}
+<div className="max-w-7xl mx-auto mt-13">
+  <h2 className="text-white text-2xl md:text-3xl font-bold">
+    {isSearching ? "Search Results" : "Top Rated TV Shows"}
+  </h2>
+
+  <p className="text-gray-400 text-sm mt-2">
+    {search
+      ? "Explore shows matching your search."
+      : "Discover the highest-rated television series."}
+  </p>
+</div>
+
       {/* Loading */}
       {loadingshow ? (
         <div className="flex flex-col justify-center items-center py-20 gap-4">
           <div className="w-12 h-12 border-4 border-purple-500/20 border-t-purple-500 rounded-full animate-spin"></div>
-
+          
+         
           <p className="text-purple-300 text-sm animate-pulse">
             Loading TV Shows...
           </p>
+          
         </div>
 
       ) : topShows.length === 0 ? (
@@ -156,7 +171,7 @@ export default function TopTvshows() {
       ) : (
         <div className="tv-carousel-wrapper">
           <div className="tv-carousel-track">
-
+      
             {topShows.slice(0, 20).map((item, index) => {
               const offset = index - 4;
 

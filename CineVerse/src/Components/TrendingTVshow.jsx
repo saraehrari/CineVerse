@@ -10,7 +10,7 @@ const [loading, setLoading] = useState(false)
 
     try {
       const response = await fetch(
-        "https://api.themoviedb.org/3/tv/trending",
+        "https://api.themoviedb.org/3/tv/trending/tv/week",
         {
           headers: {
             Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`,

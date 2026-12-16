@@ -4,36 +4,36 @@ export default function TrendingTVshow(){
 const [trendingmovie,setTrendingmovie] = useState("")
 const [loading, setLoading] = useState(false)
 
-// ---------------- FETCH TEANDING TV SHOWS ----------------
-  const fetchTopTVShows = async () => {
-   setLoading(true);
+{/*Top Rated Movie*/}
+  useEffect(() => {
+    const fetchTrending = async () => {
+      setLoading(true);
+      try {
+        const response = await fetch(
+          `https://api.themoviedb.org/3/movie/top_rated`,
+          {
+            headers: {
+              Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`,
+              accept: "application/json",
+            },
+          }
+        );
 
-    try {
-      const response = await fetch(
-       ' https://api.themoviedb.org/3/trending/tv/week',
-        {
-          headers: {
-            Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`,
-            accept: "application/json",
-          },
+        if (!response.ok) {
+          throw new Error("Failed to fetch movies");
         }
-      );
 
-      if (!response.ok) {
-        throw new Error("Failed to fetch TV shows");
+        const data = await response.json();
+        setTrendingmovie(data.results);
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setLoading(false);
       }
+    };
 
-      const data = await response.json();
-      setTopshows(data.results || []);
-
-    } catch (error) {
-      console.error(error);
-      setTrendingmovie([]);
-    } finally {
-      setLoading(false);
-    }
-    fetchTopTVShows()
-
+    fetchTrending();
+  },[])
 
     return(
         <section>

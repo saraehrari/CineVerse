@@ -6,8 +6,8 @@ export default function (){
       const [loadingAward, setLoadingAward] = useState(false);
     
       useEffect(() => {
-        const fetchFeatured = async () => {
-          setLoadingFeatured(true);
+        const fetchAward = async () => {
+          setLoadingAward(true);
     
           try {
             const response = await fetch(
@@ -25,14 +25,14 @@ export default function (){
             }
     
             const data = await response.json();
-            setFeatured(data.results);
+            setAward(data.results);
           } catch (error) {
             console.error(error);
           } finally {
-            setLoadingFeatured(false);
+            setLoadingAward(false);
           }
         };
     
-        fetchFeatured();
+        fetchAward();
       }, []);
 }

@@ -40,7 +40,7 @@ export default function TopRated() {
     <main>
       {/* Top Rated Movies */}
 
-      <section className="relative bg-[#0B0912] px-5 sm:px-8 lg:px-12 py-20 overflow-hidden">
+      <section className="relative bg-[#0B0912] px-5 sm:px-8 lg:px-12 pt-40 pb-20 overflow-hidden">
 
         {/* Background Glow */}
         <div className="absolute right-[-120px] top-20 w-80 h-80 bg-purple-700/10 blur-[130px] rounded-full pointer-events-none"></div>
@@ -73,9 +73,9 @@ export default function TopRated() {
 
           {/* Movies Carousel */}
           {loadingtopmovie ? (
-            <div className="flex flex-col justify-center items-center py-20 gap-5">
+            <div className="flex flex-col justify-center items-center py-20 ">
 
-              <div className="w-12 h-12 border-[3px] border-purple-500/20 border-t-purple-500 rounded-full animate-spin"></div>
+              <div className="w-12 h-10 border-[3px] border-purple-500/20 border-t-purple-500 rounded-full animate-spin"></div>
 
               <p className="text-purple-300 text-sm tracking-wide animate-pulse">
                 Loading Top Rated Movies...
@@ -84,7 +84,7 @@ export default function TopRated() {
             </div>
           ) : (
 
-            <div className="flex gap-5 sm:gap-7 overflow-x-auto pb-7 pt-3 snap-x snap-mandatory scrollbar-hide">
+            <div className="flex gap-5 sm:gap-7 overflow-x-auto snap-x snap-mandatory scrollbar-hide ">
 
               {topmovie.slice(0,20).map((item, index) => (
 

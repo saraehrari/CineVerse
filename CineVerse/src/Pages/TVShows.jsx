@@ -1,4 +1,5 @@
 
+import Featured from "../Components/Featured";
 import TopTvshows from "../Components/TopTvshows";
 import TrendingTVshow from "../Components/TrendingTVshow";
 
@@ -7,6 +8,7 @@ export default function TVShows(){
        <main>
         <TopTvshows/>
         <TrendingTVshow/>
+        <Featured/>
        </main>
     )
 }

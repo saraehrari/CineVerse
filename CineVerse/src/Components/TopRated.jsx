@@ -55,7 +55,7 @@ export default function TopRated() {
                 THE HIGHEST RATED
               </p>
 
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight mt-6">
                 Top Rated <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-fuchsia-500">Movies.</span>
               </h1>
 

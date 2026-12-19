@@ -36,130 +36,84 @@ export default function TopRatedMovies() {
     fetchTopRatedMovies();
   }, []);
 
-  return (
-       <main>
-      {/* Award Movies */}
+   return (
+    <section className="bg-[#0B0912] py-16 md:py-20 px-6 md:px-10">
 
-      <section className="relative bg-[#0B0912] px-5 sm:px-8 lg:px-12 pt-40 pb-20 overflow-hidden">
+      {/* Section Heading */}
+      <div className="max-w-7xl mx-auto">
 
-        {/* Background Glow */}
-        <div className="absolute right-[-120px] top-20 w-80 h-80 bg-purple-700/10 blur-[130px] rounded-full pointer-events-none"></div>
+        <h1 className="text-white text-2xl md:text-3xl font-bold tracking-tight">
+        Award-Winning<span className="text-purple-500"> & Highly Rated</span>
+        </h1>
 
-        <div className="max-w-7xl mx-auto relative z-10">
+        <p className="text-gray-400 text-sm md:text-base mt-3">
+          Discover the TV shows everyone is watching this week.
+        </p>
 
-          {/* Heading */}
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 mb-12">
+      </div>
 
-            <div>
-             
+      {/* Loading */}
+      {loading ? (
+        <div className="flex flex-col justify-center items-center py-20 gap-4">
+          <div className="w-12 h-12 border-4 border-purple-500/20 border-t-purple-500 rounded-full animate-spin"></div>
 
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight mt-6">
-              Award-Winning<span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-fuchsia-500">& Highly Rated.</span>
-              </h1>
-            </div>
+          <p className="text-purple-300 text-sm animate-pulse">
+            Loading TV Shows...
+          </p>
+        </div>
 
-            <div className="hidden sm:flex items-center gap-2 text-gray-500 text-sm">
-              <span className="text-yellow-400 text-lg">★</span>
-              Audience Favorites
-            </div>
+      ) : movies.length === 0 ? (
+        <p className="text-gray-400 text-center py-16">
+          No TV shows found.
+        </p>
 
-          </div>
+      ) : (
+        <div className="tv-carousel-wrapper">
+          <div className="tv-carousel-track">
 
-          {/* Movies Carousel */}
-          {loading ? (
-            <div className="flex flex-col justify-center items-center py-20 ">
+            {movies.slice(0, 20).map((item, index) => {
+              const offset = index - 4;
 
-              <div className="w-12 h-10 border-[3px] border-purple-500/20 border-t-purple-500 rounded-full animate-spin"></div>
-
-              <p className="text-purple-300 text-sm tracking-wide animate-pulse">
-                Loading Award-Winning Movies...
-              </p>
-
-            </div>
-          ) : (
-
-            <div className="flex gap-5 sm:gap-7 overflow-x-auto snap-x snap-mandatory scrollbar-hide ">
-
-              {movies.slice(0,20).map((item, index) => (
-
+              return (
                 <div
                   key={item.id}
-                  className="group min-w-[190px] sm:min-w-[220px] md:min-w-[230px] snap-start cursor-pointer"
+                  className="tv-carousel-card"
+                  data-offset={offset}
                 >
+                  <div className="tv-poster">
 
-                  {/* Movie Card */}
-                  <div className="relative overflow-hidden rounded-2xl bg-[#171321] border border-white/[0.07] group-hover:border-purple-500/50 transition-all duration-500 group-hover:-translate-y-2 group-hover:shadow-[0_15px_35px_rgba(139,92,246,0.15)]">
+                    <img
+                      src={
+                        item.poster_path
+                          ? `https://image.tmdb.org/t/p/w500${item.poster_path}`
+                          : item.backdrop_path
+                            ? `https://image.tmdb.org/t/p/w780${item.backdrop_path}`
+                            : "/placeholder.png"
+                      }
+                      alt={item.name}
+                      loading="lazy"
+                    />
 
-                    {/* Movie Poster */}
-                    <div className="relative h-[290px] sm:h-[310px] md:h-[340px] overflow-hidden">
-
-                      <img
-                        src={
-                          item.poster_path
-                            ? `https://image.tmdb.org/t/p/w500${item.poster_path}`
-                            : `https://image.tmdb.org/t/p/w780${item.backdrop_path}`
-                        }
-                        alt={item.title}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                      />
-
-                      {/* Bottom Gradient */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#100D18] via-transparent to-black/20 opacity-80"></div>
-
-                      {/* Ranking */}
-                      <div className="absolute top-4 left-4 flex items-center justify-center w-10 h-10 rounded-xl bg-black/65 backdrop-blur-md border border-white/20 text-white font-extrabold text-sm">
-                        #{String(index + 1).padStart(2, "0")}
-                      </div>
-
-                      {/* Rating */}
-                      <div className="absolute top-4 right-4 flex items-center gap-1.5 px-3 py-2 rounded-full bg-black/75 backdrop-blur-md border border-yellow-400/20 text-white text-xs font-bold shadow-lg">
-                        <span className="text-yellow-400">★</span>
-                        {item.vote_average?.toFixed(1)}
-                      </div>
-
-                      {/* Poster Bottom Label */}
-                      <div className="absolute bottom-4 left-4">
-                        <span className="text-[10px] uppercase tracking-[2px] font-bold text-purple-300">
-                          Top Rated
-                        </span>
-                      </div>
-
+                    <div className="tv-rating">
+                      ★ {item.vote_average?.toFixed(1)}
                     </div>
 
-                    {/* Movie Information */}
-                    <div className="p-4">
-
-                      <h2 className="text-white font-bold text-sm sm:text-base truncate group-hover:text-purple-400 transition-colors duration-300">
-                        {item.title}
-                      </h2>
-
-                      <div className="flex items-center justify-between mt-3">
-
-                        <p className="text-gray-500 text-xs">
-                          {item.release_date?.slice(0, 4)}
-                        </p>
-
-                        <div className="flex items-center gap-1.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
-                          <span className="text-purple-300 text-[10px] font-bold uppercase tracking-wider">
-                            Popular Choice
-                          </span>
-                        </div>
-
-                      </div>
-
+                    <div className="tv-poster-overlay">
+                      <h3>{item.name}</h3>
+                      <p>{item.first_air_date?.slice(0, 4)}</p>
                     </div>
 
                   </div>
-
                 </div>
+              );
+            })}
 
-              ))}
-
-            </div>
-          )}
-
+          </div>
         </div>
-      </section>
-    </main>
-  )}
+      )}
+
+    </section>
+  );
+}
+
+

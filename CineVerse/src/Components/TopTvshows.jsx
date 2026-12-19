@@ -1,13 +1,14 @@
 
 
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link} from "react-router-dom";
 
 export default function TopTvshows() {
   const [topShows, setTopshows] = useState([]);
   const [loadingshow, setLoadingshow] = useState(false);
   const [search, setSearch] = useState("");
   const [isSearching, setIsSearching] = useState(false);
+ 
 
   // ---------------- FETCH TOP RATED TV SHOWS ----------------
   const fetchTopTVShows = async () => {
@@ -204,7 +205,12 @@ export default function TopTvshows() {
                       <h3>{item.name}</h3>
                       <p>{item.first_air_date?.slice(0, 4)}</p>
                     </div>
-
+                           <Link
+  to={`/TVShowDetails/${item.id}`}
+  className="block w-full mt-4 py-2.5 text-center rounded-xl bg-purple-600/15 text-purple-400 font-semibold text-sm border border-purple-500/20 hover:bg-purple-600 hover:text-white hover:border-purple-500 transition-all duration-300"
+>
+  View Details
+</Link>
                   </div>
                 </div>
               );
@@ -214,13 +220,7 @@ export default function TopTvshows() {
         </div>
       )}
       
-                  {/* Movie Details Link */}
-                  <Link
-                    to={`/TVShowdeatils/${item.id}`}
-                    className="block w-full mt-4 py-2.5 text-center rounded-xl bg-purple-600/15 text-purple-400 font-semibold text-sm border border-purple-500/20 hover:bg-purple-600 hover:text-white hover:border-purple-500 transition-all duration-300"
-                  >
-                    View Details <span className="ml-2">→</span>
-                  </Link>
+         
     </section>
   );
 }

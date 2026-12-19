@@ -13,7 +13,8 @@ import Favorite from "./Pages/Favorite";
 // Import Components
 import Navbar from "./Components/Navbar";
 import Footer from "./Components/Footer";
-import TVShowDetails from "./Components/TVShowdeatils"
+import TVShowDetails from "./Components/TVShowdeatils";
+
 
 function App() {
 
@@ -61,9 +62,10 @@ function App() {
           path="/favorite"
           element={<Favorite favorite={favorite} />}
         />
-
-      {/* TV Show Details Page */}
-       <Route path="/TVShowDetails/:id" element={<TVShowDetails />} />
+        <Route
+       path="/TVShowDetails/:id"
+      element={<TVShowDetails />}
+        />
       </Routes>
        <Footer />
     </div>

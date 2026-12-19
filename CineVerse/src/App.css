@@ -322,13 +322,59 @@
   }
 }
 
-/* Responsive */
+/* FIX: Make View Details links visible and clickable */
 
-@media (max-width: 768px) {
-  .tv-carousel-card[data-offset] {
-    width: 105px;
-    height: 155px;
-    margin: 0 7px;
-  }
+.tv-carousel-card[data-offset] {
+
+  overflow: visible;
 }
 
+/* Keep the poster at its original size */
+.tv-poster {
+
+  overflow: hidden;
+  border-radius: 13px;
+}
+
+/* Keep the details link above other elements */
+.tv-carousel-card > a {
+  position: relative;
+  z-index: 50;
+  display: block;
+  pointer-events: auto;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .tv-poster {
+    height: 155px;
+  }
+}
+/* Remove button spacing and keep original carousel dimensions */
+
+.tv-carousel-card {
+  display: block;
+  padding: 0;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tv-poster {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 13px;
+}
+
+/* Keep poster image inside the card */
+.tv-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Remove extra spacing from the carousel */
+.tv-carousel-track {
+  align-items: center;
+}

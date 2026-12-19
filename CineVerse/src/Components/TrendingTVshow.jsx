@@ -110,7 +110,7 @@ export default function TrendingTVshow() {
 
           </div>
         </div>
-      )}
+      )} 
 
     </section>
   );
